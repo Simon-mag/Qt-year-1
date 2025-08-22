@@ -1,0 +1,12 @@
+Person0 	 39600 	 68
+Person1 	 39600 	 77
+Person2 	 39600 	 184
+Person3 	 39600 	 41
+Person4 	 39600 	 73
+Person5 	 39600 	 93
+Person6 	 39617 	 30
+Person7 	 39621 	 49
+Person8 	 39651 	 35
+Person9 	 39657 	 86
+Person10 	 39677 	 440
+Person11 	 39718 	 120
