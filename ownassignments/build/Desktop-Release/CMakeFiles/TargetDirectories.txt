@@ -1,0 +1,7 @@
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/ownassignments.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/edit_cache.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/rebuild_cache.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/list_install_components.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/install.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/install/local.dir
+H:/plugg/dataprogramering1/ownassignments/build/Desktop-Release/CMakeFiles/install/strip.dir

@@ -1,0 +1,116 @@
+#include "node.h"
+#include <stdio.h>
+#include <algorithm>
+#include <deque>
+#include <QDebug>
+
+#include "students.h"
+
+
+const char* nameOfStudent1(){
+    return "Simon Magnusson";
+}
+
+
+
+Node* testTree1(){
+
+    Node *pNode5 = new Node(5,nullptr,nullptr);
+    Node *pNode6 = new Node(6,nullptr,nullptr);
+    Node *pNode3 = new Node(3,pNode5,pNode6);
+    Node *pNode4 = new Node(4,nullptr,nullptr);
+    Node *pNode2 = new Node(2,pNode4,nullptr);
+    Node *pNode1 = new Node(1,pNode2,pNode3);
+
+    //Node *pNode1 = new Node(42, nullptr, nullptr);
+  return pNode1;
+}
+
+
+void flashPreOrder(Node *pTree){
+
+    if(pTree == nullptr)
+        return;
+    pTree->flash();
+    flashPreOrder(pTree->m_pLeft);
+    flashPreOrder(pTree->m_pRight);
+
+}
+
+void flashInOrder(Node *pTree){
+
+    if(pTree == nullptr)
+        return;
+    flashInOrder(pTree->m_pLeft);
+    pTree->flash();
+    flashInOrder(pTree->m_pRight);
+}
+
+void flashPostOrder(Node *pTree){
+
+    if(pTree == nullptr)
+        return;
+    flashPostOrder(pTree->m_pLeft);
+    flashPostOrder(pTree->m_pRight);
+    pTree->flash();
+}
+
+
+// Nedanstående funktion skall inte vara rekursiv.
+// implementera den med hjälp av en FIFO-kö.
+// Så här kan du deklarera fifo-kön:
+// std::deque<Node*> que;
+// så här stoppar du in ett värde i kön
+// que.push_back( nodepekare );
+// så här läser du det värde som ligger främst
+// Node *p = que.front();
+// så här avlägsnar du det främsta värdet från kön
+// que.pop_front();
+
+void flashNodesAtIncreasingDepth(Node *pTree){
+
+    std::deque<Node*> que;
+    que.push_back(pTree);
+
+    while(!que.empty()){
+
+        if(que.front()->m_pLeft != nullptr) que.push_back(que.front()->m_pLeft);
+        if(que.front()->m_pRight != nullptr) que.push_back(que.front()->m_pRight);
+
+        que.front()->flash();
+        que.pop_front();
+    }
+}
+
+
+// Nedanstående funktioner bör vara rekursiva.
+// De kan då implementeras med några få raders kod.
+
+int numberOfNodes(Node *pTree){
+    if(pTree == nullptr)
+        return 0;
+
+    return 1 + numberOfNodes(pTree->m_pLeft) + numberOfNodes(pTree->m_pRight);
+}
+
+int height(Node *pTree){
+
+    if(pTree == nullptr)
+        return -1;
+
+    int rightHeight = height(pTree->m_pRight);
+    int leftHeight = height(pTree->m_pLeft);
+
+    return fmax(rightHeight,leftHeight) + 1;
+}
+
+
+
+void testfunktion1(Node *pTree){
+    // frivilligt att skriva kod här
+    qDebug() << "testfunktion1";
+
+    height(pTree);
+
+}
+
