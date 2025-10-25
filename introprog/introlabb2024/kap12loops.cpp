@@ -15,88 +15,61 @@ using namespace this_thread;
 using namespace chrono;
 
 
-
 void refrigerator_with_while_true(){
     cout << "Refrigerator with while true loop" << endl;
 
+    double temp;
     while (true){
         cout << "Temperatur: ";
-        double temp;
         cin >> temp;
-        if (temp < -273){
-            cout << "Leaving refrigerator loop" << endl;
+
+        if(temp < -273)
             break;
-        }
+        else if(temp < 3)
+            cout << "Too cold!" << endl;
+        else if(temp > 7)
+            cout << "Too Warm!" << endl;
         else
-            if (temp <=2){
-                cout << "Too cold" << endl;
-                continue;
-            }
-            else
-                if(temp>2 && temp<8){
-                    cout << "Just right!" << endl;
-                    continue;
-                }
-                else
-                    if (temp>=8)
-                        cout << "Too varm" << endl;
-        continue;
+            cout << "just right" << endl;
     }
+    cout << "Leaving refridgerator loop!" << endl;
+
 }
-
-
-
 
 
 void refrigerator_with_while_terms(){
     cout << "Refrigerator with while terms" << endl;
 
     double temperature = 0;
+
     while (temperature >= -273){
 
         cout << "Temperature: ";
         cin >> temperature;
 
         if (temperature > -274){
-
-            if (temperature <= 2 && temperature >= -273){
+            if (temperature < 3)
                 cout << "Too cold" << endl;
-                continue;
-            }
-            else
-                if (temperature > 2 && temperature < 8){
-                    cout << "Just right!" << endl;
-                    continue;
-                }
+            else if (temperature > 7)
+                    cout << "Too warm!" << endl;
                 else
-                    if (temperature >= 8){
-                        cout << "Too warm" << endl;
-                        continue;
-                    }
-
+                    cout << "Just right" << endl;
         }
-
     }
     cout << "Leaving refrigeratorloop" << endl;
 }
 
 
-
 int arithmetic_sum_from_analys(int n){
-
     return ( (n*(n+1)) / 2 );
 }
 
 int arethmetic_sum_from_loop(int n){
-
-    int y=1;
     int sum =0;
 
-    for(int x=0; x < n; x+=1){
-        sum += y;
-        y+=1;
+    for(int x=0; x <= n; x+=1){
+        sum += x;
     }
-
     return sum;
 }
 
@@ -187,7 +160,6 @@ void try_seeded_random_number(){
 }
 
 int new_number(int n){
-
     int cpu = ((n + (time(nullptr))) % 100);
     return cpu;
 }
@@ -214,7 +186,7 @@ void executing_a_playround(){
 
         if (user == computers_number){
             sleep_for (seconds(1));
-            cout << "Lucky hit!" << endl << "You got right on the " << number_of_guesses << ":st try!";
+            cout << "Lucky hit!" << endl << "You got right after " << number_of_guesses << "tries!";
             break;
         }
         else
@@ -223,11 +195,9 @@ void executing_a_playround(){
                 cout << "Too small :(" << endl;
                 continue;
             }
-            else
-                if ( user > computers_number){
-                    sleep_for (seconds(1));
-                    cout << "Too big :(" << endl;
-                    continue;
+            else {
+                sleep_for (seconds(1));
+                cout << "Too big :(" << endl;
                 }
     }
     cout << endl;
@@ -260,8 +230,7 @@ double square_root (double x){
         cutter = ((quote + cutter) / 2);
 
     }
-    x=quote;
-    return x;
+    return quote;
 
 }
 
@@ -290,19 +259,18 @@ void write_fibonacci_numbers (int n){
         cout << "1:1" << endl;
     if (n>=2)
         cout << "2:1, "<< endl;
+
     int y1 = 1;
     int x1 = 1;
     int oldy = 0;
+
     for (int i=3; i<=n; ++i){
         oldy = y1;
         y1 = (y1 + x1);
         x1 = oldy;
 
         cout << i << ":" << y1 << ", " << endl;
-
     }
-
-
     cout << endl;
 }
 
@@ -312,14 +280,12 @@ void write_fibonacci_numbers (int n){
 
 void write_multiplications_matrix (int n){
     cout << "Multiplications matrix" << endl;
-    int mult = 0;
-    for (int i=1; i<=n; ++i){
-        cout << endl;
-        for (int b =1; b<=n; ++b){
-            mult = i*b;
-            cout << setw(4) << mult << " ";
 
+    for (int i=1; i<=n; ++i){
+        for (int b =1; b<=n; ++b){
+            cout << setw(4) << i*b << " ";
         }
+        cout << endl;
     }
     cout << endl;
 }
@@ -337,20 +303,19 @@ void filled_rectangle (int height, int width){
 
 void draw_rectangle (int height, int width){
     cout << "Drawn rectangle" << endl;
-    for (int i=0; height > i; ++i){
+
+    for (int i=0; i < height; ++i){
         cout << endl;
-        for (int b =0; width > b; ++b){
+        for (int b =0; b < width; ++b){
             if (i == 0 || i == (height-1)){
                 cout << "#";
             }
             else
-                if(b == 0 || b== (width-1)){
+                if(b == 0 || b == (width-1))
                     cout << "#";
-                }
                 else
                     cout << " ";
         }
-
     }
     cout << endl;
 }
@@ -413,13 +378,7 @@ double estimate_pi_from_area (int radius) {
 }
 
 double estiamte_of_pi_from_radius(int radius){
-    double area = estimate_pi_from_area(radius);
-    // pi*r^2 = area
-    // pi = area / r*r
-    //double pi = (area / (radius*radius));
-    return (area / (radius*radius));
-
-
+    return (estimate_pi_from_area(radius) / (radius*radius));
 }
 
 
@@ -432,30 +391,31 @@ void do_serveral_estiamtes_of_pi(){
 }
 
 bool is_primenumber(int n){
-    int cutter=1;
+    if (n <= 1)
+        return false;
+
+    int cutter = 1;
     while (true){
-        cutter+=1;
-        if (n == 1)
-            return false;
+        cutter += 1;
         if (n % cutter == 0){
             if (cutter > 1 && cutter < n)
                 return false;
             else
-                if (n==1)
-                    return false;
-                else
-                    return true;
+                return true;
         }
     }
+
 }
 
 
 void try_primenumber(){
     cout << "Try prime numbers" << endl << "Enter a number, finish with 0 when you are done ." << endl;
+
     while (true){
         cout << "Enter number:" ;
         int number = 0;
         cin >> number;
+
         if (number <=0)
             break;
         if (is_primenumber(number))
@@ -464,7 +424,6 @@ void try_primenumber(){
             cout << number << " is not a primenumber" <<endl;
     }
     cout << "(termenating try primenumbers) " << endl;
-
 }
 
 
@@ -533,17 +492,17 @@ void prime_number_gap (int start, int end){
 
 // COLLATZ FUNCTION //
 void write_collatz_sequense (long int start_value){
-    long int n =start_value;
+    long int n = start_value;
     cout << n << endl;
-    while (n !=1){
-        if (n % 2==0){
+
+    while (n != 1){
+
+        if (n % 2 == 0)
             n = (n/2);
-            cout << n << endl;
-        }
-        else{
+        else
             n = (3*n + 1);
-            cout << n << endl;
-        }
+
+        cout << n << endl;
     }
 }
 
@@ -603,6 +562,20 @@ void try_collatz_functions(long int collatz_number){
         // COLLATZ FUNCTIONS //
 
 
+double myExponent(double x)
+{
+    double term = 1;
+    double sum = term;
+
+    for (int i = 1; i < 50; i++)
+    {
+        term = term * x / i;
+        sum += term;
+    }
+
+    return sum;
+}
+
 
             // INTEGRAL LOOPS //
 double integralX2_from_analysis(double a, double b){
@@ -648,6 +621,8 @@ void entry_to_loops(){
     cout << "Entry to Loops" << endl << endl;
 
 
+    try_collatz_functions(300);
+
     return;
 
 
@@ -659,6 +634,7 @@ void entry_to_loops(){
     test_primenumber();
     try_primenumber();
     do_serveral_estiamtes_of_pi();
+    write_multiplications_matrix(10);
     Draw_with_text();
     write_fibonacci_numbers(20);
     compare_several_square_root_calculations();

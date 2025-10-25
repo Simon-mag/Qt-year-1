@@ -1,3 +1,5 @@
+#include <cstdlib>
+#include <ctime>
 
 void entry_to_functions_and_cppfiles();
 void entry_to_variables();
@@ -24,10 +26,9 @@ void entry_to_write_files();
 
 
 int main(){
+    srand(time(nullptr));
+    system("chcp 65001 >nul");
 
-    //entry_to_functions_and_cppfiles();
-    //entry_to_variables();
-    //entry_to_functions_in_out();
-    entry_to_vectors();
+    entry_to_loops();
     return 0;
 }

@@ -10,8 +10,6 @@ using namespace std;
 using namespace this_thread;
 using namespace chrono;
 
-//void seed_number2(){
-//srand(static_cast<unsigned>(time(nullptr)));}
 
 unsigned int random_number(){
     int i=0;
