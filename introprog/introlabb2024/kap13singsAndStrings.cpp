@@ -184,7 +184,6 @@ string trim_string(const string& str){
 void try_trim_string(){
     cout << "Trying trimmed string" << endl;
 
-
     assert(trim_string("   welcome everyone to the meeting  ") == "welcome everyone to the meeting");
     assert(trim_string("  ABC   ") == "ABC");
     assert(trim_string("   ") == "");
@@ -200,8 +199,6 @@ bool is_vowel(char ch){
     for(size_t i=0; i < vowels.size(); ++i){
         if(ch == vowels[i])
             return true;
-        else
-            continue;
     }
     return false;
 }
@@ -213,8 +210,6 @@ bool is_consonant (char ch){
     for(size_t i=0; i < consonants.size(); ++i){
         if(ch == consonants[i])
             return true;
-        else
-            continue;
     }
     return false;
 }
@@ -258,7 +253,6 @@ void automated_test_of_lingiigi(){
     cout << "Trying the i language" << endl;
     assert(lingiigi("abcdefghijklmnopqrstuvxyz ,.!? ") == "ibcdifghijklmnipqrstivxiz ,.!? ");
     assert(lingiigi("ABCDEFGHIJKLMNOPQRSTUVXYZ") == "IBCDIFGHIJKLMNIPQRSTIVXIZ");
-
     cout << "Tests of lingiigi were succesfull!" << endl;
 }
 
@@ -268,29 +262,19 @@ string pirate_language(const string& str){
     string o = "o";
 
     for (size_t i=0; i < str.size(); ++i){
-        if (is_vowel(str[i])){
+        if (is_consonant(str[i])){
+            char lower_consonant = str[i];
+            pirate_code += (lower_consonant + o + lower_consonant);
+        }
+        else
             pirate_code += str[i];
-        }
-        else{
-            if (is_consonant(str[i])){
-                    char lower_consonant = str[i];
-                    pirate_code += (lower_consonant + o + lower_consonant);
-            }
-            else{
-                pirate_code += str[i];
-            }
-        }
     }
-    cout << pirate_code << endl;
     return pirate_code;
 }
 
 void try_pirate_language(){
-
     cout << "Trying the silly pirate language..." << endl;
-
     assert( pirate_language("abcdefghijklmnopqrstuvxyz,.!?")==  "abobcocdodefofgoghohijojkoklolmomnonopopqoqrorsostotuvovxoxyzoz,.!?" );
-
     cout << "Test of pirate language were succesfull" << endl;
 }
 
@@ -307,8 +291,6 @@ bool is_pirate_language (const string& pirate){
             else
                 pirate_state = false;
         }
-        else
-            continue;
     }
     return pirate_state;
 }
@@ -335,15 +317,12 @@ string decoded_pirate_language(const string& code){
         else
             decode += code[i];
     }
-    cout << decode << endl;
     return decode;
 }
 
 void auto_test_of_decoded_pirate_language(){
     cout << "Testing \"decoding of pirate language\"" << endl;
-
     assert(decoded_pirate_language("poprorogogroramominongog isos fofunon") == "programing is fun");
-
     cout << "Tests were succesfull" << endl;
 }
 
@@ -351,7 +330,7 @@ void auto_test_of_decoded_pirate_language(){
 void entry_to_signs_and_strings(){
 
     cout << "Entry to signs and strings" << endl;
-    auto_test_of_decoded_pirate_language();
+    automatic_test_of_vowels_and_consonants();
 
     return;
 
