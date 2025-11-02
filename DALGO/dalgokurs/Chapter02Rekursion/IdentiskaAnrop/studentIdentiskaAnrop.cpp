@@ -1,3 +1,4 @@
+#include <climits>
 #include <iostream>
 #include <random>
 #include "stuff.h"

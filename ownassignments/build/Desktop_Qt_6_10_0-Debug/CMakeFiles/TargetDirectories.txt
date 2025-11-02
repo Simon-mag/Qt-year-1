@@ -1,0 +1,7 @@
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/ownassignments.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/edit_cache.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/rebuild_cache.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/list_install_components.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/install.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/install/local.dir
+/home/simon/Plugg/Dataprogramering1/Qt-year-1/ownassignments/build/Desktop_Qt_6_10_0-Debug/CMakeFiles/install/strip.dir

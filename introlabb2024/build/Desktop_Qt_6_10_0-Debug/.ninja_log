@@ -1,0 +1,27 @@
+# ninja log v6
+1	55	1755878439713531224	CMakeFiles/introlabb2024.dir/cmain.cpp.o	de8da8f5d91d0a07
+3	637	1755878439716864558	CMakeFiles/introlabb2024.dir/kap09morevariables.cpp.o	a4266fce6f3af224
+3	686	1755878439716864558	CMakeFiles/introlabb2024.dir/kap10morefunctions.cpp.o	68690f4b895153a0
+2	691	1755878439716864558	CMakeFiles/introlabb2024.dir/kap08tryCode.cpp.o	37c0c80d4da9acba
+2	770	1755878439716864558	CMakeFiles/introlabb2024.dir/kap05IfAndElse.cpp.o	855b59a05d967646
+1	836	1755878439713531224	CMakeFiles/introlabb2024.dir/kap04FunkOutIn.cpp.o	a40fadd784cd92ca
+55	839	1755878439770197894	CMakeFiles/introlabb2024.dir/kap19sudoku.cpp.o	b148f0bcffbdc7d3
+3	954	1755878439716864558	CMakeFiles/introlabb2024.dir/kap13singsAndStrings.cpp.o	5f790e33705cae9b
+1	961	1755878439713531224	CMakeFiles/introlabb2024.dir/kap03variables.cpp.o	1e432a82eb54aadf
+1	971	1755878439713531224	CMakeFiles/introlabb2024.dir/kap02FunkochcppFiler.cpp.o	aa88edcdf7773565
+3	1002	1755878439716864558	CMakeFiles/introlabb2024.dir/epicFunctions.cpp.o	67141a2508a3f08e
+4	1023	1755878439716864558	CMakeFiles/introlabb2024.dir/kap16matchGame.cpp.o	b2a46ba67db137d6
+2	1055	1755878439716864558	CMakeFiles/introlabb2024.dir/kap06floatNumbers.cpp.o	bc7bfa2dce713e62
+5	1088	1755878439720197891	CMakeFiles/introlabb2024.dir/kap17diceGame.cpp.o	273534596d3b9f19
+6	1088	1755878439720197891	CMakeFiles/introlabb2024.dir/kap18yatzy.cpp.o	290e030224b2c783
+3	1133	1755878439716864558	CMakeFiles/introlabb2024.dir/kap12loops.cpp.o	d23f3f948071bd9e
+637	1177	1755878440350197925	CMakeFiles/introlabb2024.dir/kap20CarrayAndCstring.cpp.o	b71892d724380539
+4	1179	1755878439716864558	CMakeFiles/introlabb2024.dir/kap15structs.cpp.o	a6ddc58b1804960e
+691	1223	1755878440403531261	CMakeFiles/introlabb2024.dir/kap22experimentWithCin.cpp.o	ef263359e182d6d2
+686	1252	1755878440400197928	CMakeFiles/introlabb2024.dir/kap21pointersAndRef.cpp.o	27b2043d62416dff
+3	1329	1755878439716864558	CMakeFiles/introlabb2024.dir/kap14vectors.cpp.o	cfbc80814c637fa2
+770	1383	1755878440483531266	CMakeFiles/introlabb2024.dir/kap23WriteToFile.cpp.o	b1be23609e1c64f
+1	439	1755878469246866149	CMakeFiles/introlabb2024.dir/kap07wholeNumbers.cpp.o	dbdead4d776e08d5
+439	529	1755878469683532839	introlabb2024	9b40acc2f2b872fe
+2	23	1755878521350202290	CMakeFiles/introlabb2024.dir/cmain.cpp.o	de8da8f5d91d0a07
+23	116	1755878521370202291	introlabb2024	9b40acc2f2b872fe
