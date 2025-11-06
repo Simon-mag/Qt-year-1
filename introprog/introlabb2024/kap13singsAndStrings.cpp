@@ -60,7 +60,10 @@ void string_demo2(){
 void string_demo3 (){
     string str = "A good day to millie walking!" ;
     for(size_t i=0; i < str.size(); ++i){
-        cout << str[i] << "-";
+        if(i == str.size()-1 || str[i] == ' ')
+            cout << str[i];
+        else
+            cout << str[i] << "-";
     }
     cout << endl;
 
@@ -90,6 +93,7 @@ void try_big_string(){
 string head_string(const string& str){
     string header = str;
     bool last_character_was_a_space = true;
+
     for (size_t i =0; i < str.size(); ++i){
         if(header[i] == ' '){
             last_character_was_a_space = true;
@@ -152,32 +156,31 @@ void try_reduced(){
 
 
 string trim_string(const string& str){
-    string trim = str;
-    string complete_trim = "";
+    string strForTrim = "";
     size_t index1 =0;
     size_t index2 =0;
 
-    for (size_t i =0; i < trim.size() ; i++){
-        if (trim[i] == ' '){
+    for (size_t i =0; i < str.size() ; ++i){
+        if (str[i] == ' '){
             index1 +=1;
             continue;
         }
         else
             break;
     }
-    for (size_t b = (trim.size()-1); b < trim.size(); b -= 1){
-        if (trim[b] == ' '){
-            index2 +=1;
+    for (size_t b = (str.size()-1); b < str.size(); --b){
+        if (str[b] == ' '){
+            ++index2;
             continue;
         }
         else
             break;
     }
 
-    for (size_t o = index1; o < (trim.size()-index2); ++o){
-        complete_trim += trim[o];
+    for (size_t o = index1; o < (str.size()-index2); ++o){
+        strForTrim += str[o];
     }
-    return complete_trim;
+    return strForTrim;
 }
 
 
@@ -185,7 +188,7 @@ void try_trim_string(){
     cout << "Trying trimmed string" << endl;
 
     assert(trim_string("   welcome everyone to the meeting  ") == "welcome everyone to the meeting");
-    assert(trim_string("  ABC   ") == "ABC");
+    assert(trim_string("  AB    C   ") == "AB    C");
     assert(trim_string("   ") == "");
     assert(trim_string("") == "");
     assert(trim_string("abc")== "abc");

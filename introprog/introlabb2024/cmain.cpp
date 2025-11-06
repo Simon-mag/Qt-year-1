@@ -29,6 +29,6 @@ int main(){
     srand(time(nullptr));
     system("chcp 65001 >nul");
 
-    entry_to_vectors();
+    entry_to_signs_and_strings();
     return 0;
 }
