@@ -29,34 +29,11 @@ ui_*.h
 *.jsc
 Makefile*
 *build-*
-*.qm
-*.prl
 
-# Qt unit tests
-target_wrapper.*
-
-# QtCreator autosave
-*.autosave
-
-# QtCreator Qml
-*.qmlproject.user
-*.qmlproject.user.*
-
-# QtCreator CMake
-CMakeLists.txt.user*
-
-# QtCreator 4.8< compilation database
-compile_commands.json
-
-# QtCreator local machine specific files for imported projects
-*creator.user*
-*_qmlcache.qrc
-
-# --------------------------
-# Custom additions for Simon
-# --------------------------
-
-# Build output folders (Qt/CMake)
+# Build output folders
+build/
+Desktop-Debug/
+Desktop-Release/
 build*/
 bin/
 out/
@@ -66,16 +43,15 @@ CMakeFiles/
 CMakeCache.txt
 cmake_install.cmake
 Testing/
-CTestTestfile.cmake
 
 # Clangd / QtCreator caches
 .qtc_clangd/
 *.cache/
 .cache/
 
-# Logs and temp files
-*.log
+# Temporary/log files
 *.tmp
+*.log
 *.bak
 *.swp
 *.swo
@@ -86,4 +62,8 @@ Thumbs.db
 
 # Backup files
 *~
+
+# Custom additions for Simon
+# --------------------------
+# (lägg till fler regler här vid behov)
 
