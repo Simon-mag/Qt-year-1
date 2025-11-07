@@ -27,7 +27,7 @@ void entry_to_write_files();
 int main(){
     system("chcp 65001 > nul");
 
-    entry_to_whole_numbers();
+    entry_to_loops();
 
 
     return 0;
