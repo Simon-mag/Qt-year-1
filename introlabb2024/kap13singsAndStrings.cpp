@@ -60,7 +60,10 @@ void string_demo2(){
 void string_demo3 (){
     string str = "A good day to millie walking!" ;
     for(size_t i=0; i < str.size(); ++i){
-        cout << str[i] << "-";
+        if(i == str.size()-1 || str[i] == ' ')
+            cout << str[i];
+        else
+            cout << str[i] << "-";
     }
     cout << endl;
 
@@ -90,6 +93,7 @@ void try_big_string(){
 string head_string(const string& str){
     string header = str;
     bool last_character_was_a_space = true;
+
     for (size_t i =0; i < str.size(); ++i){
         if(header[i] == ' '){
             last_character_was_a_space = true;
@@ -152,41 +156,39 @@ void try_reduced(){
 
 
 string trim_string(const string& str){
-    string trim = str;
-    string complete_trim = "";
+    string strForTrim = "";
     size_t index1 =0;
     size_t index2 =0;
 
-    for (size_t i =0; i < trim.size() ; i++){
-        if (trim[i] == ' '){
+    for (size_t i =0; i < str.size() ; ++i){
+        if (str[i] == ' '){
             index1 +=1;
             continue;
         }
         else
             break;
     }
-    for (size_t b = (trim.size()-1); b < trim.size(); b -= 1){
-        if (trim[b] == ' '){
-            index2 +=1;
+    for (size_t b = (str.size()-1); b < str.size(); --b){
+        if (str[b] == ' '){
+            ++index2;
             continue;
         }
         else
             break;
     }
 
-    for (size_t o = index1; o < (trim.size()-index2); ++o){
-        complete_trim += trim[o];
+    for (size_t o = index1; o < (str.size()-index2); ++o){
+        strForTrim += str[o];
     }
-    return complete_trim;
+    return strForTrim;
 }
 
 
 void try_trim_string(){
     cout << "Trying trimmed string" << endl;
 
-
     assert(trim_string("   welcome everyone to the meeting  ") == "welcome everyone to the meeting");
-    assert(trim_string("  ABC   ") == "ABC");
+    assert(trim_string("  AB    C   ") == "AB    C");
     assert(trim_string("   ") == "");
     assert(trim_string("") == "");
     assert(trim_string("abc")== "abc");
@@ -200,8 +202,6 @@ bool is_vowel(char ch){
     for(size_t i=0; i < vowels.size(); ++i){
         if(ch == vowels[i])
             return true;
-        else
-            continue;
     }
     return false;
 }
@@ -213,8 +213,6 @@ bool is_consonant (char ch){
     for(size_t i=0; i < consonants.size(); ++i){
         if(ch == consonants[i])
             return true;
-        else
-            continue;
     }
     return false;
 }
@@ -258,7 +256,6 @@ void automated_test_of_lingiigi(){
     cout << "Trying the i language" << endl;
     assert(lingiigi("abcdefghijklmnopqrstuvxyz ,.!? ") == "ibcdifghijklmnipqrstivxiz ,.!? ");
     assert(lingiigi("ABCDEFGHIJKLMNOPQRSTUVXYZ") == "IBCDIFGHIJKLMNIPQRSTIVXIZ");
-
     cout << "Tests of lingiigi were succesfull!" << endl;
 }
 
@@ -268,29 +265,19 @@ string pirate_language(const string& str){
     string o = "o";
 
     for (size_t i=0; i < str.size(); ++i){
-        if (is_vowel(str[i])){
+        if (is_consonant(str[i])){
+            char lower_consonant = str[i];
+            pirate_code += (lower_consonant + o + lower_consonant);
+        }
+        else
             pirate_code += str[i];
-        }
-        else{
-            if (is_consonant(str[i])){
-                    char lower_consonant = str[i];
-                    pirate_code += (lower_consonant + o + lower_consonant);
-            }
-            else{
-                pirate_code += str[i];
-            }
-        }
     }
-    cout << pirate_code << endl;
     return pirate_code;
 }
 
 void try_pirate_language(){
-
     cout << "Trying the silly pirate language..." << endl;
-
     assert( pirate_language("abcdefghijklmnopqrstuvxyz,.!?")==  "abobcocdodefofgoghohijojkoklolmomnonopopqoqrorsostotuvovxoxyzoz,.!?" );
-
     cout << "Test of pirate language were succesfull" << endl;
 }
 
@@ -307,8 +294,6 @@ bool is_pirate_language (const string& pirate){
             else
                 pirate_state = false;
         }
-        else
-            continue;
     }
     return pirate_state;
 }
@@ -335,15 +320,12 @@ string decoded_pirate_language(const string& code){
         else
             decode += code[i];
     }
-    cout << decode << endl;
     return decode;
 }
 
 void auto_test_of_decoded_pirate_language(){
     cout << "Testing \"decoding of pirate language\"" << endl;
-
     assert(decoded_pirate_language("poprorogogroramominongog isos fofunon") == "programing is fun");
-
     cout << "Tests were succesfull" << endl;
 }
 
@@ -351,7 +333,7 @@ void auto_test_of_decoded_pirate_language(){
 void entry_to_signs_and_strings(){
 
     cout << "Entry to signs and strings" << endl;
-    auto_test_of_decoded_pirate_language();
+    automatic_test_of_vowels_and_consonants();
 
     return;
 

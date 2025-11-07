@@ -55,8 +55,8 @@ void write_out_vector(const vector<int>& vec){
 
 void fill_with_value(vector<int>& vec, int value){
 
-    for(size_t i = 0; i < vec.size(); ++i){
-        vec[i] += value;
+    for(size_t i=0; i < vec.size(); ++i){
+        vec[i] = value;
     }
 }
 
@@ -65,7 +65,7 @@ void fill_with_random_numbers(vector<int>& vec, int smallest, int largest){
     for(size_t i=0; i < vec.size(); ++i){
         int x = smallest + ((random_number() % (largest - smallest + 1)));
         if(smallest <= x && x <= largest)
-            vec[i] += x;
+            vec[i] = x;
     }
 }
 
@@ -169,21 +169,21 @@ void trying_all_vector_tests(){
             // ANOTHER HUGE CHECKER OF EVEN MORE DIFFERENT VECTOR FUNCTIONS //
 
 int smallest_element(const vector<int>& vec){
-    double tiny = vec[0];
+    double smallest = vec[0];
     for(size_t i =0; i < vec.size(); i++){
-        if (vec[i] < tiny)
-            tiny = vec[i];
+        if (vec[i] < smallest)
+            smallest = vec[i];
     }
-    return tiny;
+    return smallest;
 }
 
 int largest_element(const vector<int>& vec){
-    double huge = vec[0];
+    double largest = vec[0];
     for(size_t i =0; i < vec.size(); ++i){
-        if(vec[i] > huge)
-            huge = vec[i];
+        if(vec[i] > largest)
+            largest = vec[i];
     }
-    return huge;
+    return largest;
 }
 
 int index_to_smallest_element(const vector<int>& vec){
@@ -215,7 +215,7 @@ bool is_elements_sorted(const vector<int>& vec){
 
     int current = vec[0]-5;
 
-    for(size_t i =0; i < vec.size(); ++i){
+    for(size_t i=0; i < vec.size(); ++i){
         if (current <= vec[i])
             current = vec[i];
         else
@@ -322,8 +322,6 @@ void test_is_sorted(){
 }
 
 
-
-
 void trying_all_vector_tests2(){
     cout << "Trying all the vector tests(2)..." << endl;
     cout << "If the program chrashes then you have a bugg! " << endl << endl;
@@ -335,24 +333,25 @@ void trying_all_vector_tests2(){
     test_is_sorted();
 
     cout << "All the tests were somehow successfull" << endl;
-
 }
-
             // ANOTHER HUGE CHECKER OF EVEN MORE DIFFERENT VECTOR FUNCTIONS //
+
+
 
 
             // IMPROVED VERSION OF THE CHANGE COUNT FINCTION FROM KAP 7 //
 void count_changeV2(int amount_of_crowns){
     static vector<int> denominations{500, 200, 100, 20, 10, 5, 2, 1};
+    int amount_left = amount_of_crowns;
     int size = denominations.size();
     static vector<int> amount_counter(size, 0);
-    int amount_left = amount_of_crowns;
 
-    for(size_t i=0; i<denominations.size(); ++i){
+    for(size_t i=0; i < size; ++i){
         amount_counter[i] = (amount_left / denominations[i]);
         amount_left = (amount_left - (denominations[i]*amount_counter[i]));
     }
     cout << amount_of_crowns << " crowns is:" << endl;
+
     for(size_t b=0; b < amount_counter.size(); ++b){
         if(amount_counter[b] > 0)
         cout << setw(4) << amount_counter[b] << " x " << denominations[b] << endl;
@@ -369,8 +368,8 @@ void try_count_changeV2(){
 
        // FUNCTIONS THAT FILLS THE VECTOR WITH UNIQUE BUT RANDOM NUMBERS //
 void fill_with_unique_random_numbers(vector<int>& vec, int smallest, int largest){
-
     bool it_unique = false;
+
     for(size_t i=0; i < vec.size(); ++i){
         int x = smallest + (random_number() % largest - smallest + 1);
         if (smallest <= x && largest >= x){
@@ -402,15 +401,6 @@ void testing_unique_numbers(){
 
                     // LOTTO FUNCTION //
 
-bool contains (const vector<int>& vec, int number){
-    for(size_t i=0; i < vec.size(); ++i){
-        if(vec[i] == number)
-            return true;
-    }
-    return false;
-
-}
-
 vector<int> lotto_row_from_user(){
     vector<int> user_lotto_row;
     cout << "Type in 7 different numbers between 1 and 35!" << endl;
@@ -419,7 +409,7 @@ vector<int> lotto_row_from_user(){
     for(int i=0; i < 7; ++i){
         cout << "Number " << i+1 << ": ";
         cin >> x;
-        if(contains(user_lotto_row, x) || (x < 1 || x > 35)){
+        if(contains_X(user_lotto_row, x) || (x < 1 || x > 35)){
             cout << "Invalid number" << endl;
             i -=1;
             continue;
@@ -431,7 +421,6 @@ vector<int> lotto_row_from_user(){
 }
 
 
-
 vector<int> random_lotto_row(){
     vector<int> computer_row(7,0);
 
@@ -441,10 +430,11 @@ vector<int> random_lotto_row(){
     return computer_row;
 }
 
+
 int number_of_matches( const vector<int>& v1, const vector<int>& v2){
     int matches = 0;
     for(size_t i=0; i < v1.size(); i++)
-        if(contains(v2, i))
+        if(contains_X(v2, i))
                 matches+=1;
     return matches;
 }
@@ -461,7 +451,6 @@ void run_thousand_experiments (const vector<int>& users_row){
         average += matches;
     }
     average = (average / 1000);
-
 
     cout << "max " << max << ", average of " << setprecision(4) << average << endl;
 }
@@ -491,6 +480,7 @@ void lotto_experiment(){
         run_thousand_experiments(users_row);
     }
 }
+
 void lotto_experiment2(){
     vector <int> users_row = lotto_row_from_user();
         run_thousand_experiments2(users_row);
@@ -525,8 +515,9 @@ void sort_with_selection_sorter(vector<int>& vec){
 void sort_with_bubble_sorter(vector<int>& vec){
     int x=0;
     int y=0;
-    int old =0;
+    int old=0;
     bool swapped;
+
     for(size_t i=0; i < vec.size(); ++i){
         swapped = false;
         for(size_t b=0; b < vec.size()- 1 - i; ++b){
@@ -547,15 +538,20 @@ void sort_with_bubble_sorter(vector<int>& vec){
 void try_sorting(bool use_selection_sorter){
     const int size = 20;
     vector<int> vec(size);
+
     fill_with_random_numbers(vec, 0, 100);
     if(is_elements_sorted(vec))
         cout << "BUGG, seems like \"Fill with random numbers\" isn't working" << endl;
+
     if(use_selection_sorter)
         sort_with_selection_sorter(vec);
-    else sort_with_bubble_sorter  (vec);
+    else
+        sort_with_bubble_sorter  (vec);
+
     if(is_elements_sorted(vec))
         cout <<"Seems like the sorting worked" << endl;
-    else cout << "Bugg in the sorting algorithm" << endl;
+    else
+        cout << "Bugg in the sorting algorithm" << endl;
 }
 
 
@@ -577,7 +573,6 @@ void try_matrice (){
     array<array<int,6>,3> m{{ {{20, 21, 22, 23, 24, 25}},
                               {{2, 3, 4, 5, 6, 7}},
                               {{7, 11, 13, 17, 19, 23}} }};
-
     const int number_of_rows = m.size();
     const int number_of_colums = m[0].size();
 
@@ -634,19 +629,20 @@ void entry_to_vectors(){
     cout << "Entry to vectors" << endl;
 
     write_slowly("How much change do you get from 1346 crowns?" );
-    //try_count_changeV2();
-
-
-    try_write_out_sudoku();
-    try_matrice();
-    return;
-    try_sorting_algorithms();
-    lotto_experiment2();
-    lotto_experiment();
-    testing_unique_numbers();
     try_count_changeV2();
-    trying_all_vector_tests2();
-    trying_all_vector_tests();
+
+    return;
+
+
+    // try_write_out_sudoku();
+    // try_matrice();
+    // try_sorting_algorithms();
+    // lotto_experiment2();
+    // lotto_experiment();
+    // testing_unique_numbers();
+    // try_count_changeV2();
+    // trying_all_vector_tests2();
+    // trying_all_vector_tests();
     // different_vectors();
 
 

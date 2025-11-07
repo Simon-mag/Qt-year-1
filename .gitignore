@@ -53,6 +53,7 @@ compile_commands.json
 *_qmlcache.qrc
 
 # --------------------------
+<<<<<<< HEAD
 # ADD THESE (for your build & clangd caches)
 # --------------------------
 
@@ -68,4 +69,39 @@ Desktop-Release/
 # Temporary system files
 *.tmp
 *.log
+=======
+# Custom additions for Simon
+# --------------------------
+
+# Build output folders (Qt/CMake)
+build*/
+bin/
+out/
+dist/
+Desktop-*
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Testing/
+CTestTestfile.cmake
+
+# Clangd / QtCreator caches
+.qtc_clangd/
+*.cache/
+.cache/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*~
+>>>>>>> 4366094 (updated .gitignore)
 
