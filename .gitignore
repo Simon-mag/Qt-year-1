@@ -35,7 +35,7 @@ Makefile*
 # Qt unit tests
 target_wrapper.*
 
-# QtCreator
+# QtCreator autosave
 *.autosave
 
 # QtCreator Qml
@@ -50,6 +50,40 @@ compile_commands.json
 
 # QtCreator local machine specific files for imported projects
 *creator.user*
-
 *_qmlcache.qrc
+
+# --------------------------
+# Custom additions for Simon
+# --------------------------
+
+# Build output folders (Qt/CMake)
+build*/
+bin/
+out/
+dist/
+Desktop-*
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Testing/
+CTestTestfile.cmake
+
+# Clangd / QtCreator caches
+.qtc_clangd/
+*.cache/
+.cache/
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+*.swp
+*.swo
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Backup files
+*~
 
