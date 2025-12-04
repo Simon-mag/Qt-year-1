@@ -33,7 +33,7 @@ void practice_pointer_notation(){
 
     cout << "After some pointless pointers, X should now be: " << x << endl;
     assert(x == 2.0);
-    cout << "Tested witth an assert" << endl;
+    cout << "Tested with an assert" << endl;
 }
 
 
@@ -156,7 +156,7 @@ void auto_test_of_stringfunctionsP(){
 
 
 void write_strings(const char** strings, int amount){
-    for(int i =0; i < amount; ++i){
+    for(int i = 0; i < amount; ++i){
         cout << strings[i] << endl;
     }
 }
@@ -292,7 +292,7 @@ void test_of_array_functions(){
 
 
 char* c_String_copy(const char* str){
-    int length = 1;
+    int length = 0;
     const char* pointer = str;
 
     while(*pointer !=0){
@@ -301,7 +301,7 @@ char* c_String_copy(const char* str){
     }
     char* pArr = new char[length];
 
-    for(int i=0; i<length+1; ++i){
+    for(int i=0; i<length-1; ++i){
         pArr[i] = str[i];
     }
     return pArr;
@@ -346,8 +346,8 @@ void try_reference_calls(){
 void entry_to_pointers_and_ref(){
 
     cout << "Entry to pointers and referens" << endl;
-
-
+    test_of_array_functions();
+    try_writing_strings();
     return;
 
 

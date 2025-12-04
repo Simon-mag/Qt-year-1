@@ -103,8 +103,10 @@ bool can_buy_beer_v2(){
                 }
                     else return false;
     }
-    else
-        return false;
+    else return false;
+
+
+
 }
 
 
@@ -130,7 +132,7 @@ void switches( ){
         break;
     case 3: cout << "three";
         break;
-    default: cout << tal << endl;
+    default: cout << tal;
     }
 }
 
@@ -142,11 +144,12 @@ void entry_to_if_and_else(){
     cout << "entry_to_if_and_else" << endl << endl;
 
 
+    return;
     switches();
     try_to_buy_beer();
     can_buy_beer_v2();
     try_bool_expressions();
     problemcode2();
     comment_on_temperature(50);
-return;
+
 }

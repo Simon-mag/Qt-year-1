@@ -331,15 +331,19 @@ void filled_triangle (int height){
     cout << endl;
 }
 
-void filled_circle(double radian){
+void filled_circle (double radian){
     cout << "Filled circle " << endl;
+    double n = (2*radian);
 
-    for(int i = -radian; radian >= i; i+=2){
-        for (int b = -radian; radian >= b; ++b){
-            if(i*i + b*b > radian*radian)
-                cout << ' ';
+    for(int i =0; n >= i; i+=2){
+        for (int b=0; n >= b; ++b){
+            double dr = i - radian;
+            double dt = b - radian;
+            if (dr*dr + dt*dt >= radian*radian){
+                cout << " ";
+            }
             else
-                cout << '#';
+                cout << "#";
         }
         cout << endl;
     }
@@ -617,7 +621,7 @@ void entry_to_loops(){
     cout << "Entry to Loops" << endl << endl;
 
 
-    filled_circle(20);
+    try_collatz_functions(300);
 
     return;
 

@@ -111,7 +111,7 @@ void testing_of_convert_to_capital_letters(){
 
 void convert_to_header(char str[]){
     bool last_char_was_a_space = true;
-    int i =0;
+    int i = 0;
 
     while(str[i] != 0){
         if(last_char_was_a_space){

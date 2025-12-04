@@ -505,8 +505,8 @@ void sort_with_selection_sorter(vector<int>& vec){
             }
         }
         if(vec[i] > swapper){
-        vec[pointer_index] = vec[i];
-        vec[i] = swapper;
+            vec[pointer_index] = vec[i];
+            vec[i] = swapper;
         }
     }
 }
@@ -536,7 +536,7 @@ void sort_with_bubble_sorter(vector<int>& vec){
 }
 
 void try_sorting(bool use_selection_sorter){
-    const int size = 20;
+    const int size = 10;
     vector<int> vec(size);
 
     fill_with_random_numbers(vec, 0, 100);
@@ -559,7 +559,7 @@ void try_sorting(bool use_selection_sorter){
 
 void try_sorting_algorithms(){
    // try_sorting(true);
-    try_sorting(false);
+    try_sorting(true);
 }
 
             // SORTING ALGORITHMS //
@@ -628,8 +628,7 @@ void try_write_out_sudoku(){
 void entry_to_vectors(){
     cout << "Entry to vectors" << endl;
 
-    write_slowly("How much change do you get from 1346 crowns?" );
-    try_count_changeV2();
+    try_sorting_algorithms();
 
     return;
 

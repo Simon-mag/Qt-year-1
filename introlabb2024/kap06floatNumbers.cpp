@@ -45,7 +45,7 @@ void calculate_book_price(){
     cout << "Silence, Calculations ongoing... " << endl;
     sleep_for(seconds(5));
 
-    cout << "I'ts estimated you will spend about " << fixed << setprecision(2) << time_spent << " Hours." << endl;
+    cout << "I'ts estimated you will spend about " << time_spent << " Hours." << endl;
     sleep_for(seconds(3));
     cout << "The cost of the book should be " << book_cost << " kr/hour." << endl;
 }
@@ -154,6 +154,9 @@ void test_roughly_the_same (){
 void entry_to_float_numbers(){
 
     cout << "entry_to_float_numbers" << endl;
+    test_roughly_the_same();
+
+
 
     test_roughly_the_same();
     try_roughly_the_same();

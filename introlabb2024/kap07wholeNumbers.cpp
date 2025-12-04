@@ -1,4 +1,3 @@
-#include <climits>
 #include <iostream>
 #include <bitset>
 #include <cmath>
@@ -97,7 +96,6 @@ void try_hex_print(){
 
 int random_dice(){
     int r = rand() + rand();
-    if(r < 0) r *= -1;
     return (r % 6 +1);
 
 }
@@ -154,17 +152,19 @@ void try_step_logic(){
 
 }
 
-unsigned int x_with_1_bit(unsigned int x, int byte_number){
-    unsigned int mask = 1 << byte_number;
+unsigned int x_with_1_bit( unsigned int x, int byte_number){
+    unsigned int mask = 1;
 
 
-    return x | mask;
+    return ((x | mask) << byte_number);
+
 }
+unsigned int x_with_0_bit( unsigned int x, int byte_number){
+    unsigned int mask = 0111111111;
 
-unsigned int x_with_0_bit(unsigned int x, int byte_number){
-    unsigned int mask = ~(1 << byte_number);
+    return ((x & mask) );
 
-    return x & mask;
+
 }
 
 
@@ -261,6 +261,7 @@ void entry_to_whole_numbers(){
     cout << "entry_to_whole_numbers" << endl << endl;
 
 
+    return ;
 
     show_unintentional_bitlogic();
     try_colour_functions();
@@ -274,5 +275,4 @@ void entry_to_whole_numbers(){
     try_division_with_zero();
     try_division();
     try_bigger_than_biggest();
-    return ;
 }

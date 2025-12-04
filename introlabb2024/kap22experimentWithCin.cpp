@@ -12,7 +12,7 @@ void test_Cin_string(){
     while(true){
         cout << "Write a text string:";
         string text = "";
-        cin >> text;
+        getline(cin, text);
         if(text == "exit")
             break;
         cout << "You wrote: " << text << endl;
@@ -23,9 +23,8 @@ void test_Cin_int(){
     cout << "test Cin int..." << endl;
     while(true){
         cout << "Write a number:";
-        int number =0;
-        cin >> number;
-        if(!cin.fail()){
+        int number = 0;
+        if(cin >> number){
             cout << "You wrote: " << number << endl;
         }
         else{
@@ -98,16 +97,16 @@ void entry_to_experiment_with_cin(){
     cout << "Entry to experimenmt with cin.. " << endl;
 
 
-    head_loop();
+    test_Cin_string();
+    test_Cin_int();
 
 
 
     return;
 
+    head_loop();
 
     try_floatnumbers_from_appeal();
-    test_Cin_int();
-    test_Cin_string();
 
 
 }

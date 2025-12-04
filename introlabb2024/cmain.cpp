@@ -1,4 +1,5 @@
 #include <cstdlib>
+#include <ctime>
 
 void entry_to_functions_and_cppfiles();
 void entry_to_variables();
@@ -25,10 +26,9 @@ void entry_to_write_files();
 
 
 int main(){
-    system("chcp 65001 > nul");
+    srand(time(nullptr));
+    system("chcp 65001 >nul");
 
-    entry_to_loops();
-
-
+    entry_to_write_files();
     return 0;
 }

@@ -20,24 +20,16 @@ void try_deligation(){
         cout << "x is " << x << " and y is " << y << endl;
 }
 
-int inputnumber(string text){
-    cout << text;
-    int x;
-    cin >> x;
-    return x;
-}
-
-string inputText(string promptText){
-    cout << promptText;
-    string text;
-    cin >> text;
-    return text;
-}
 
 void read_and_summerise(){
 
-    int x = inputnumber("Declare x:");
-    int y = inputnumber("Declare y:");
+    cout << "Declare x: ";
+    int x;
+    cin >> x;
+
+    cout << "Declare y: ";
+    int y;
+    cin >> y;
 
     cout << "The Sum is " << x+y << endl;
 }
@@ -68,10 +60,12 @@ void read_and_switch_values(){
 
 void say_hello(){
 
-    string first_name = inputText("Type in your first name: ");
-    cout << "Thank you " << first_name;
-    string last_name = inputText(", Now enter your last name: ");
-
+    cout << "Type in your first name: ";
+    string first_name;
+    cin >> first_name;
+    cout << "Thank you " << first_name << ", Now enter your last name: ";
+    string last_name;
+    cin >> last_name;
     cout << "Hello " << first_name << " " << last_name << endl;
 }
 
