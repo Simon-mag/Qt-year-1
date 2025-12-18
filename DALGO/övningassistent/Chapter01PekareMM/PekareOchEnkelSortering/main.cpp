@@ -12,6 +12,7 @@ using namespace std;
 
 int main(int , char **)
 {
+    srand( (unsigned)time(NULL));
 
     cout << endl;
     cout << "###################" << endl;

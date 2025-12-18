@@ -1,10 +1,11 @@
 #include "student1.h"
 #include <cassert>
 #include "ragnarstest1.h"
-#include "dalgorandom.h"
+#include "stuff.h"
 
 #include <iostream>
 using namespace std;
+using namespace ragstuff;
 
 
 // Läs Detta!
@@ -22,7 +23,7 @@ using namespace std;
 // UPPGIFT: Returnerar ditt namn!
 // ************************************************************
 const char* nameOfTheStudent1(){
-    return "Simon Assistent";  // Byt ut denna sträng mot ditt eget namn!
+    return "Labb ass";
 }
 
 
@@ -57,9 +58,15 @@ float minimumI(const float *pBegin, const float *pEnd){
 // UPPGIFT: Returnerar arrayens största värde
 // ************************************************************
 float maximumI(const float *pBegin, const float *pEnd){
+    assert( pBegin < pEnd );
 
-    // TODO
-    return 0; // felaktig kodrad
+    float max = pEnd[-1];
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        if (pBegin[i] > max) {
+            max = pBegin[i];
+        }
+    }
+    return max;
 }
 
 
@@ -68,9 +75,13 @@ float maximumI(const float *pBegin, const float *pEnd){
 // UPPGIFT: Returnerar summan av alla element.
 // ************************************************************
 float sumI(const float *pBegin, const float *pEnd){
+    assert( pBegin < pEnd );
 
-    // TODO
-    return 0; // felaktig kodrad
+    float sum = 0;
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        sum += pBegin[i];
+    }
+    return sum;
 }
 
 
@@ -79,9 +90,11 @@ float sumI(const float *pBegin, const float *pEnd){
 // UPPGIFT: Fyller arrayen med oberoende slumpdata
 // ************************************************************
 void fillRandomI(float *pBegin, float *pEnd){
-    // TODO
+    assert( pBegin < pEnd );
 
-
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        pBegin[i] = dalgoRandom();
+    }
 }
 
 // ************************************************************
@@ -89,7 +102,15 @@ void fillRandomI(float *pBegin, float *pEnd){
 // UPPGIFT: Fyller arrayen med sorterat slumpdata. Minst först
 // ************************************************************
 void fillSortedRandomI(float *pBegin, float *pEnd){
+    assert( pBegin < pEnd );
 
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        if (i == 0) {
+            pBegin[i] = dalgoRandom();
+        } else {
+            pBegin[i] = pBegin[i-1] + dalgoRandom();
+        }
+    }
 }
 
 
@@ -99,8 +120,14 @@ void fillSortedRandomI(float *pBegin, float *pEnd){
 // UPPGIFT: Returnerar true om arrayen ett värde i det halvt öppna intervallet min <= x < max.
 // ************************************************************
 bool  hasValueInRangeI(float min, float max, const float *pBegin, const float *pEnd){
-    // TODO
-    return false; // felaktig kodrad
+    assert( min <= max );
+
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        if (min <= pBegin[i] && pBegin[i] < max) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // ************************************************************
@@ -108,7 +135,15 @@ bool  hasValueInRangeI(float min, float max, const float *pBegin, const float *p
 // UPPGIFT: Returnerar antalet värden som ligger i det halvt öppna intervallet  min <= x < max.
 // ************************************************************
 int numberOfValuesInRangeI(float min, float max, const float *pBegin, const float *pEnd){
-    return 0; // felaktig kodrad
+    assert( min <= max );
+
+    int amount = 0;
+    for (int i = 0; i < (pEnd - pBegin); ++i) {
+        if (min <= pBegin[i] && pBegin[i] < max) {
+            ++amount;
+        }
+    }
+    return amount; // felaktig kodrad
 }
 
 
@@ -135,39 +170,86 @@ float minimumP(const float *pBegin, const float *pEnd){
 
 
 float maximumP(const float *pBegin, const float *pEnd){
-    // TODO
-    return 0; // felaktig kodrad
+    assert( pBegin < pEnd );
+
+    float maximum = *pEnd;
+
+    do {
+        if(*pBegin > maximum) {
+            maximum = *pBegin;
+        }
+        ++pBegin;
+    } while (pBegin < pEnd);
+
+    return maximum;
 }
 
 float sumP(const float *pBegin, const float *pEnd){
-    // TODO
-    return 0; // felaktig kodrad
+    assert( pBegin < pEnd );
+
+    float sum = 0;
+    do {
+        sum += *pBegin++;
+    } while(pBegin < pEnd);
+    return sum;
+
 }
 
 void fillRandomP(float *pBegin, float *pEnd){
-    // TODO
+    assert( pBegin < pEnd );
 
+    while (pBegin < pEnd) {
+        *pBegin++ = dalgoRandom();
+    }
 }
 
 
 
 void fillSortedRandomP(float *pBegin, float *pEnd){
-    // TODO
+    assert( pBegin < pEnd );
+
+    *pBegin++ = dalgoRandom();
+    while (pBegin < pEnd) {
+        *pBegin++ = *(pBegin-1) + dalgoRandom();
+    }
 }
 
 
 
 bool hasValueInRangeP(float min, float max, const float *pBegin, const float *pEnd){
-    // TODO
-    return false; // felaktig kodrad
+    assert( min <= max );
+
+    for(const float *pI = pBegin; pI < pEnd; ++pI) {
+        if (min <= *pI && *pI < max) {
+            return true;
+        }
+    }
+    return false;
 
 }
 
 
-int  numberOfValuesInRangeP(float min, float max, const float *pBegin, const float *pEnd){
-    // TODO
+int numberOfValuesInRangeP(float min, float max, const float *pBegin, const float *pEnd){
+    assert( min <= max);
 
-    return 0; // felaktig kodrad
+    int amount = 0;
+    for(const float *pI = pBegin; pI < pEnd; ++pI) {
+        if (min <= *pI && *pI < max) {
+            ++amount;
+        }
+    }
+    return amount;
+}
+
+bool isSorted(const float *pBegin, const float *pEnd) {
+
+    for(const float *p = pBegin; p < pEnd; ++p) {
+        if (*p > *(p+1)) {
+            return false;
+        }
+    }
+
+    return true;
 }
 
 
@@ -182,7 +264,7 @@ void studentsTest1(){
     // anropas!
 
     // Helst bör du också skriva kod som verifierar att dina funktioner
-    // returnerar korrekta resultat för vissa exempeel på indata.
+    // returnerar korrekta resultat för visa exempel på indata.
     // Istället för att skriva ut ett felmedelande på skärmen bör du se
     // till så att programmet kraschar om det innehåller ett fel!
     // Man kan göra detta genom att anropa:
@@ -200,7 +282,37 @@ void studentsTest1(){
 
     cout << "(dina egna tester borde komma har!)\n";
 
-    // TODO
+    int size = 5;
+    float testArr[5] {9.0,2.0,8.0,-3.0,4.0};
+
+    assert(minimumI(testArr, &testArr[size]) == -3.0);
+    assert(minimumP(testArr, &testArr[size]) == -3.0);
+
+    assert(maximumI(testArr, &testArr[size]) == 9.0);
+    assert(maximumP(testArr, &testArr[size]) == 9.0);
+
+    assert(sumI(testArr, &testArr[size]) == (9.0 + 2.0 + 8.0 - 3.0 + 4.0));
+    assert(sumP(testArr, &testArr[size]) == (9.0 + 2.0 + 8.0 - 3.0 + 4.0));
+
+    assert(hasValueInRangeI(1.0,10.0,testArr, &testArr[size]));
+    assert(!hasValueInRangeI(10.0,20.0,testArr, &testArr[size]));
+
+    assert(hasValueInRangeP(1.0,10.0,testArr, &testArr[size]));
+    assert(!hasValueInRangeP(10.0,20.0,testArr, &testArr[size]));
+
+    fillRandomI(testArr, &testArr[size]);
+    assert(!isSorted(testArr, &testArr[size]));
+
+    fillSortedRandomI(testArr, &testArr[size]);
+    assert(isSorted(testArr, &testArr[size]));
+
+    fillRandomP(testArr, &testArr[size]);
+    assert(!isSorted(testArr, &testArr[size]));
+
+    fillSortedRandomP(testArr, &testArr[size]);
+    assert(isSorted(testArr, &testArr[size]));
+
+    slout << "Labb ass tests Were successfull!" << endl;
 
 }
 
@@ -209,7 +321,7 @@ void studentsTest1(){
 
 void mainFunctionInStudent1(){
 
-    cout << "\n\n\n################ testingCode1 ################# \n\n";
+    slout << "\n\n\n################ testingCode1 ################# \n\n";
 
     studentsTest1();
 
