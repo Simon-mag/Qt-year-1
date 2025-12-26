@@ -2,11 +2,12 @@
 #include "dalgorandom.h"
 #include "ragnarstest3.h"
 
+#include <cassert>
 #include <iostream>
 using namespace std;
 
 const char* nameOfTheStudent3(){
-    return "Homer Simpson";  // Byt ut denna sträng mot ditt eget namn!
+    return "Labb ass";  // Byt ut denna sträng mot ditt eget namn!
 }
 
 
@@ -17,13 +18,17 @@ const char* nameOfTheStudent3(){
 // ANROP:   swap(a,b); eller swap( (&a), (&b) );
 // UPPGIFT: Byter värden mellan a och b.
 void swap(float* pA, float* pB){
-    // TODO
+    float oldA = *pA;
+    *pA = *pB;
+    *pB = oldA;
 }
 
 // ANROP:   swap(a,b); eller swap((a), (b));
 // UPPGIFT: Byter värden mellan a och b.
 void swap(float &a, float &b){
-    // TODO
+    float oldA = a;
+    a = b;
+    b = oldA;
 }
 
 // För att öva på referenser ger jag här en
@@ -40,15 +45,15 @@ void testaMax(){
     float a = 42;
     float b = 108;
 
-    cout << "maximum is " << max(a,b) << endl;
+    cout << "\n\nmaximum is " << max(a,b) << endl;
 
     max(a,b) = 1;
 
     cout << "a=" << a << " , b=" << b << endl;
 
     /* OBS! Förklara vad ovanstående max(a,b) = 1 gör, och varför!
-     *
-     *
+     * Den kommer att returnera addressen till den största av variablerna
+     * och sen tilldela den värdet 1.
      */
 
 }
@@ -57,6 +62,26 @@ void testaMax(){
 void studentsTest3(){
   // TODO! Skriv din testkod här
   // Testa båda dina swap versioner
+    cout << "Labb ass tests incoming \n\n";
+
+    float n1 = 1;
+    float n2 = 2;
+
+    cout << "n1 = " << n1 << " and n2 = " << n2 << endl;
+
+    swap(n1,n2);
+    assert(n1 == 2);
+    assert(n2 == 1);
+
+    cout << "n1 = " << n1 << " and n2 = " << n2 << endl;
+    n1 = 5;
+
+    swap(&n1, &n2);
+    assert(n1 == 1);
+    assert(n2 == 5);
+
+    cout << "n1 = " << n1 << " and n2 = " << n2
+         << "\n\nLabb ass tests succeded" << endl;
 }
 
 

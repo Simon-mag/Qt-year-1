@@ -16,7 +16,7 @@ void tankPaEttTal(){
 }
 
 void tankelasning(){
-    int  hemligheten;
+    int hemligheten;
     cout <<  "Denna funktion tror att den andra funktionens hemlighet ar " << hemligheten << endl;
 }
 
@@ -30,7 +30,11 @@ void experimentMedTankeoverforing(){
     /* TODO
        Förklaring:
 
-
+       Vi kommer anropa en funktion som skapar en variabel på stacken.
+       Sen när vi anropar nästa funktion så skapar vi en variabel igen
+       men utan att tilldela den något, men imed att den kommer ha samma
+       adress som innan kommer den behålla värdet av x imed att den inte
+       skrivs över.
 
      */
 }

@@ -27,8 +27,6 @@ const char* nameOfTheStudent1(){
 }
 
 
-
-
 // ################ version I, löses med [ ]  och indexnotation #############
 
 
@@ -60,7 +58,7 @@ float minimumI(const float *pBegin, const float *pEnd){
 float maximumI(const float *pBegin, const float *pEnd){
     assert( pBegin < pEnd );
 
-    float max = pEnd[-1];
+    float max = pBegin[0];
     for (int i = 0; i < (pEnd - pBegin); ++i) {
         if (pBegin[i] > max) {
             max = pBegin[i];
@@ -119,7 +117,7 @@ void fillSortedRandomI(float *pBegin, float *pEnd){
 // ANROP:   bool contains = hasValueInRangeI(min, max, &arr[0], &arr[size] );
 // UPPGIFT: Returnerar true om arrayen ett värde i det halvt öppna intervallet min <= x < max.
 // ************************************************************
-bool  hasValueInRangeI(float min, float max, const float *pBegin, const float *pEnd){
+bool hasValueInRangeI(float min, float max, const float *pBegin, const float *pEnd){
     assert( min <= max );
 
     for (int i = 0; i < (pEnd - pBegin); ++i) {
@@ -147,13 +145,7 @@ int numberOfValuesInRangeI(float min, float max, const float *pBegin, const floa
 }
 
 
-
-
 // ################ version P, samma uppgifter löses nu med pekarnotation  ###############
-
-
-
-
 
 
 float minimumP(const float *pBegin, const float *pEnd){
@@ -172,7 +164,7 @@ float minimumP(const float *pBegin, const float *pEnd){
 float maximumP(const float *pBegin, const float *pEnd){
     assert( pBegin < pEnd );
 
-    float maximum = *pEnd;
+    float maximum = *pBegin;
 
     do {
         if(*pBegin > maximum) {
@@ -183,6 +175,7 @@ float maximumP(const float *pBegin, const float *pEnd){
 
     return maximum;
 }
+
 
 float sumP(const float *pBegin, const float *pEnd){
     assert( pBegin < pEnd );
@@ -195,6 +188,7 @@ float sumP(const float *pBegin, const float *pEnd){
 
 }
 
+
 void fillRandomP(float *pBegin, float *pEnd){
     assert( pBegin < pEnd );
 
@@ -202,7 +196,6 @@ void fillRandomP(float *pBegin, float *pEnd){
         *pBegin++ = dalgoRandom();
     }
 }
-
 
 
 void fillSortedRandomP(float *pBegin, float *pEnd){
@@ -213,7 +206,6 @@ void fillSortedRandomP(float *pBegin, float *pEnd){
         *pBegin++ = *(pBegin-1) + dalgoRandom();
     }
 }
-
 
 
 bool hasValueInRangeP(float min, float max, const float *pBegin, const float *pEnd){
@@ -241,14 +233,14 @@ int numberOfValuesInRangeP(float min, float max, const float *pBegin, const floa
     return amount;
 }
 
+
 bool isSorted(const float *pBegin, const float *pEnd) {
 
-    for(const float *p = pBegin; p < pEnd; ++p) {
+    for(const float *p = pBegin; p < (pEnd - 1); ++p) {
         if (*p > *(p+1)) {
             return false;
         }
     }
-
     return true;
 }
 
@@ -258,26 +250,10 @@ bool isSorted(const float *pBegin, const float *pEnd) {
 
 void studentsTest1(){
 
-    // Testa själv dina funktioner här!
-    // Det är OBLIGATRORISKT att anropa varje funktion som du själv
-    // implementeratrat,  så att labansvarig kan se att du förstått hur funktionerna skall
-    // anropas!
-
     // Helst bör du också skriva kod som verifierar att dina funktioner
     // returnerar korrekta resultat för visa exempel på indata.
     // Istället för att skriva ut ett felmedelande på skärmen bör du se
     // till så att programmet kraschar om det innehåller ett fel!
-    // Man kan göra detta genom att anropa:
-    //   assert( false );
-    // Men istället för att skriva:
-    // if (!isOk) // om inte okay..
-    //    assert( false );  // ..krascha programmet!
-    // Bör man skriva:
-    //   assert( isOk );
-    // Ännu bättre... Istället för att skriva isOK kan man skriva ett uttryck som
-    // blir true eller false, exempelvis (förutsatt att arr[0]==1 och arr[1]==2)
-    //   assert( averageElementP(&arr[0],  &arr[2]) == 1.5 );
-
 
 
     cout << "(dina egna tester borde komma har!)\n";
@@ -315,6 +291,7 @@ void studentsTest1(){
     slout << "Labb ass tests Were successfull!" << endl;
 
 }
+
 
 
 

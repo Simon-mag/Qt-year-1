@@ -59,7 +59,11 @@ void ragnarsTidtagningsexperiment(){
 /*
     TODO: skriv vilka körtider du fick!
     Körtider (5 st):
-
+    1. BubbelI : 29.5 sec,
+       BubbelP : 23.1 sec,
+       InsertI : 4.6  sec,
+       InsertP : 3.5  sec,
+       std::sort : 0.012 sec
 
   */
 }

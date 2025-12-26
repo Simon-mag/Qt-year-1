@@ -6,7 +6,7 @@ using namespace std;
 
 
 const char* nameOfTheStudent2(){
-    return "Homer Simpson";  // Byt ut denna sträng mot ditt eget namn!
+    return "Labb ass";
 }
 
 
@@ -77,10 +77,27 @@ void experimentMedParameteroverforing(){
     skrivAdresser3(&mittObjekt);
 
     /* TODO!!
-       Skriv din förklaring här:
-       (förklara allt som efterfrågas i kompendiet!)
+        Skriv din förklaring här:
+        (förklara allt som efterfrågas i kompendiet!)
 
+     1. Första funktionen kommer göra en kopia nånstans i stacken och den
+        kan ha olika adresser varje gång man anropar den, i de andra två
+        så skickar man start adressen till själva objektet vilket alltid
+        är samma.
 
+     2. När funktion 1 anropas så görs en kopia av structen imed att vi inte
+        skickat adressen, som då hamnar på stacken. Stacken ligger "ovanför"
+        då vi är inne i en ny funktion, structkopian har då ett mindre värde
+        än när den skapades första gången. Man kan se att adresserna på 2 och
+        3 ligger väldigt nära efter adressen på 1:an, som förmodligen är returadressen
+        till funktionen.
+
+     3. Om man kollar på alla adresserna mellan intValue1 och intValue2 så är
+        det ett hopp på 4 bit, därav kan vi se att en integer tar upp 4 bits minne.
+        float hade man kunnat räkna ut för vi har 1000 stycket floats irad som ökar
+        minnet ett visst antal varje gång, så om man kan räkna ut hur många steg
+        det är i hexatal från e7e8ffdc28 och e7e8ffebc8 sedan dela det på 1000
+        så får vi ut hur lång en float är vilket är 4 bit.
 
      */
 }

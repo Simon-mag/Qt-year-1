@@ -2,6 +2,8 @@
 #include "student3swaps.h"
 #include "ragnarstest5.h"
 
+#include <algorithm>
+#include <cassert>
 #include <iostream>
 using namespace std;
 
@@ -18,9 +20,26 @@ using namespace std;
 // UPPGIFT: Returnerar ditt namn!
 // ************************************************************
 const char* nameOfTheStudent5(){
-    return "Homer Simpson";  // Byt ut denna sträng mot ditt eget namn!
+    return "Labb ass";  // Byt ut denna sträng mot ditt eget namn!
 }
 
+bool isSorted2(const float *pBegin, const float *pEnd) {
+
+    for(const float *p = pBegin; p < (pEnd - 1); ++p) {
+        if (*p > *(p+1)) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void print_arr(float *pBegin, int size){
+    cout << "( ";
+    for(int i=0; i<size; ++i){
+        cout << pBegin[i] << " ";
+    }
+    cout <<")" << endl;
+}
 
 
 /**********************************************************************************
@@ -34,6 +53,8 @@ const char* nameOfTheStudent5(){
  * ********************************************************************************/
 
 void bubbleSortI(float *pBegin, float *pEnd){
+    if (pEnd - pBegin < 2) return;
+
     long int size = pEnd - pBegin;
     for (long int maxIndex = size-1 ; maxIndex>0 ; maxIndex -= 1)
         for (int i=0 ; i<maxIndex ; i+=1)
@@ -52,6 +73,8 @@ void bubbleSortI(float *pBegin, float *pEnd){
  *          Nedanstående P-version använder varken heltalsindex eller hakparanteser.
  * ********************************************************************************/
 void insertSortP(float *pBegin, float *pEnd){
+    if (pEnd - pBegin < 2) return;
+
     for (float *pLastInOrder=pBegin; pLastInOrder<pEnd-1 ; pLastInOrder+=1){
         float x = *(pLastInOrder+1);
         float *pValue = pLastInOrder;
@@ -78,7 +101,15 @@ void insertSortP(float *pBegin, float *pEnd){
  *          Man får varken använda heltalsindex eller hakparanteser.
  * ********************************************************************************/
 void bubbleSortP(float *pBegin, float *pEnd){
-    // TODO skall skrivas av studenten
+    if (pEnd - pBegin < 2) return;
+
+    for (float *maxI = pEnd - 1; maxI > pBegin; --maxI) {
+        for (float *pI = pBegin; pI < maxI; ++pI) {
+            if (*pI > *(pI+1)) {
+                swap(*pI, *(pI + 1));
+            }
+        }
+    }
 }
 
 
@@ -95,7 +126,18 @@ void bubbleSortP(float *pBegin, float *pEnd){
  *
  * ********************************************************************************/
 void insertSortI(float *pBegin, float *pEnd){
-  // TODO
+    if (pEnd - pBegin < 2) return;
+
+    long int size = (pEnd - pBegin);
+
+    for (long int i = 0; i < size - 1; ++i) {
+        float x = pBegin[i + 1];
+        int cIndex = i;
+        for ( ; cIndex >= 0 && pBegin[cIndex] > x; --cIndex) {
+            pBegin[cIndex + 1] = pBegin[cIndex];
+        }
+        pBegin[cIndex + 1] = x;
+    }
 }
 
 
@@ -106,7 +148,17 @@ void studentsTest5(){
     // Testa själv bubble- och insert- sort här!
     cout << "Dina egna tester måste komma haer!\n";
 
-    // TODO
+    float arr[5] {5,1,4,2,3};
+
+    bubbleSortP(arr, &arr[5]);
+    print_arr(arr, 5);
+    assert(isSorted2(arr, &arr[5]));
+
+    float arr2[5] {1,4,2,5,3};
+
+    insertSortI(arr2, &arr2[5]);
+    print_arr(arr2, 5);
+    assert(isSorted2(arr2, &arr2[5]));
 
 }
 

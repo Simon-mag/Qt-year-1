@@ -25,15 +25,15 @@ int main(int , char **)
     cout << endl;
 
 
-    mainFunctionInStudent1();
+    //mainFunctionInStudent1();
 
-    mainFunctionInStudent2();
+    //mainFunctionInStudent2();
 
-    mainFunctionInStudent3();
+    //mainFunctionInStudent3();
 
-    mainFunctionInStudent4();
+    //mainFunctionInStudent4();
 
-    mainFunctionInStudent5();
+    //mainFunctionInStudent5();
 
     mainFunctionInStudent6();
     return 0;
