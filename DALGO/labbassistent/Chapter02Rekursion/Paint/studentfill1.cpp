@@ -15,18 +15,14 @@ void recursiveFull(int r, int k, IDrawingParent *pImage, QColor colorOld, QColor
 
 void recursiveFill(int r, int k, IDrawingParent *pImage, QColor colorOld, QColor colorNew){
 
+    if((*pImage).isInside(r,k) && (*pImage).pixel(r,k) == colorOld){
 
-    // nedanstående kod är FELAKTIG
-    // men den visar hur vissa funktioner fungerar
-    for (int deltaR = -1; deltaR <=1 ; deltaR+=1)
-        for (int deltaK = -1; deltaK<=1 ; deltaK+=1){
-            int rad = r + deltaR;
-            int kolumn = k + deltaK;
-            if ((*pImage).isInside( rad, kolumn)){
-                if ((*pImage).pixel(rad, kolumn) == colorOld)
-                    (*pImage).setPixel(rad,kolumn, colorNew);
-            }
-        }
-
-
+        (*pImage).setPixel(r,k,colorNew);
+        recursiveFill(r-1,k,pImage,colorOld,colorNew);
+        recursiveFill(r,k-1,pImage,colorOld,colorNew);
+        recursiveFill(r,k+1,pImage,colorOld,colorNew);
+        recursiveFill(r+1,k,pImage,colorOld,colorNew);
+    } else {
+        return;
+    }
 }

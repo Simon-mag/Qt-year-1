@@ -71,7 +71,4 @@ void nonRecursiveFillStack(int r, int k, IDrawingParent *im, QColor colorOld, QC
 void nonRecursiveFillFifo(int r, int k, IDrawingParent *im, QColor colorOld, QColor colorNew){
     // Nedanstående kod är felakrig och skall tas bort
     exempelkodDemonstrerarDeque();
-
-
-
 }

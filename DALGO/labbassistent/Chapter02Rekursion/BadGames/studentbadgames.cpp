@@ -31,7 +31,6 @@ ANROP:   int s = sum(a,b);
 UPPGIFT: Returnerar a+b;
 ***********************************************************/
 int sum(int a, int b){
-    assert (a >= 0 && b >= 0);
 
     if (a == 0){
         return b;
@@ -45,7 +44,6 @@ ANROP:   int d = diff(a,b);
 UPPGIFT: Returnerar a-b;
 ***********************************************************/
 int diff(int a, int b){
-    assert (a >= 0 && b >= 0);
 
     if(b == 0){
         return a;
@@ -61,9 +59,10 @@ UPPGIFT: Returnerar a*b;
 int product(int a, int b){
 
     if (b == 0){
-        return a;
+        return 0;
     }
-    return 0;
+
+    return sum(a, product(a, oneLess(b)));
 }
 
 /**********************************************************
@@ -72,11 +71,11 @@ UPPGIFT: Returnerar a upphöjt till b;
 ***********************************************************/
 int raised(int a, int b){
 
- // TODO
-    // Nedanstående implementering är ogiltig.
-    // ändra!! (och tag bort denna kommentar)
+    if(b == 0){
+        return 1;
+    }
 
-   return 0;
+    return product(a, raised(a,oneLess(b)));
 }
 
 /**********************************************************
@@ -85,20 +84,23 @@ UPPGIFT: Returnerar a!
 ***********************************************************/
 int fac(int a){
 
- // TODO
-    // Nedanstående implementering är ogiltig.
-    // ändra!! (och tag bort denna kommentar)
+    if(a == 0){
+        return 1;
+    }
 
-   return 0;
+    return product(a, fac(oneLess(a)));
 }
 
 
 void studentsTest(){
+    // skriv bara mycket små tal ( < 5 )
+    // Annars kanske programmet kraschar pga stackoverflow
 
-    // testa alla funktiner här
-    // Men skriv bara mycket små tal ( < 5 )
-    // Annars kanske programmet kraschar pga
-    // stackoverflow
+    assert(sum(1,3) == 4);
+    assert(diff(3,1) == 2);
+    assert(product(3,3) == 9);
+    assert(raised(2,4) == 16);
+    assert(fac(4) == 24);
 
 }
 
