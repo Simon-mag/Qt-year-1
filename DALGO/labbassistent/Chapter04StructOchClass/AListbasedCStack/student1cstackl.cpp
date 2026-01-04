@@ -5,7 +5,7 @@
 using namespace std;
 
 const char* nameOfStudent1(){
-    return "Homer Simpson";
+    return "Labb ass";
 }
 
 void CStackLConstruct(CStackL *pDettaObjekt){
@@ -18,37 +18,54 @@ void CStackLConstruct(CStackL *pDettaObjekt){
 
 
 
-void  CStackLConstruct(CStackL *pDettaObjekt, const CStackL &otherStack){
-
-    // TODO
-    // (fel, ändra)
+void CStackLConstruct(CStackL *pDettaObjekt, const CStackL &otherStack){
+    // i want to make a copy of the other stack into this.
 
 }
 
 
 
-void   CStackLDestruct(CStackL *pDettaObjekt){
-// TODO
+void CStackLDestruct(CStackL *pDettaObjekt){
+
+    while(pDettaObjekt->m_pTop != nullptr){
+        CStackLPop(pDettaObjekt);
+    }
+    assert(
+        pDettaObjekt->m_pTop == nullptr &&
+        pDettaObjekt->m_size == 0
+    );
 }
 
-void   CStackLPush(CStackL *pDettaObjekt, float data){
-// TODO
+void CStackLPush(CStackL *pDettaObjekt, float data){
+    Link *pNewLink = new Link;
+
+    pNewLink->m_pNext = pDettaObjekt->m_pTop;
+    pNewLink->m_data = data;
+    pDettaObjekt->m_pTop = pNewLink;
+    pDettaObjekt->m_size += 1;
 }
 
 
-float  CStackLTop(CStackL *pDettaObjekt){
-// TODO
-    return {}; // (fel, ändra)
+float CStackLTop(CStackL *pDettaObjekt){
+    assert(pDettaObjekt->m_pTop != nullptr);
+    assert(pDettaObjekt->m_size > 0);
+
+    return pDettaObjekt->m_pTop->m_data;
 }
 
 
 void CStackLPop(CStackL *pDettaObjekt){
-// TODO
+    assert(pDettaObjekt->m_size > 0);
+
+    Link* poppingLink = pDettaObjekt->m_pTop;
+    pDettaObjekt->m_pTop = pDettaObjekt->m_pTop->m_pNext;
+    pDettaObjekt->m_size -= 1;
+
+    delete poppingLink;
 }
 
 int  CStackLSize(CStackL *pDettaObjekt){
-// TODO
-    return {}; // (fel, ändra)
+    return pDettaObjekt->m_size;
 }
 
 // ----- Din testkod

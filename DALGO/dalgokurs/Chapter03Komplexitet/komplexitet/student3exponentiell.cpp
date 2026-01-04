@@ -45,6 +45,6 @@ const char* nameOfStudent3(){
  Big bang skedde för 1.38*10^10 (14 miljarder år)
 
  så även med en snabb dator som löser detta programmet kommer den behöva köra i 40 biljoner år
- vilket är väldigt många gånger mer än vad universum ens har existerat.
+ vilket är 90 000 000 000 (nittio miljarder) gånger längre än vad universum ens har existerat.
 
  ***********************************************************************/

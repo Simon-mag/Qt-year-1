@@ -8,6 +8,8 @@
 
 using namespace std;
 
+
+
 string svenskaFranHeltal(unsigned int tal){
     string forsta_tjugo[]{"noll","ett","två","tre","fyra","fem","sex", "sju","åtta", "nio","tio","elva",
                           "tolv","tretton", "fjorton", "femton", "sexton", "sjutton", "arton", "nitton", "tjugo"};
@@ -69,7 +71,6 @@ string svenskaFranHeltal(unsigned int tal){
 
     }
     return forsta_tjugo[0];
-
 }
 
 

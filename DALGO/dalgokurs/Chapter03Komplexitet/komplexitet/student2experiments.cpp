@@ -26,7 +26,7 @@ bubbleSort  |  9.555  O(n) |   9.6    O(n)   |   33.8  O(n^2)  |
 ----------------------------------------------------------------
 insertSort  |  0      O(n) |   0.001  O(n)   |   5.617 O(n^2)  |
 ----------------------------------------------------------------
-std::sort   |  0.014  O(n) |   0.006  O(n)   |   0.005  O(n)   |
+std::sort   |  0.004  O(n) |   0.006  O(n)   |   0.015  O(n)   |
 ----------------------------------------------------------------
 
 TODO fyll också i nedanstående!
@@ -38,7 +38,7 @@ Tiden att sortera sortera 10 miljoner tal borde då bli
 
 = 56040  sekunder, dvs 15.5 timmar.
 
-Med std::sort tog det 1.905 sekunder att sortera 10 miljoner tal.
+Med std::sort tog det 1.505 sekunder att sortera 10 miljoner tal.
 
 
 
@@ -96,7 +96,7 @@ void sixExperiments(){
     cout << "Testing bubbleSortI with random array.." << endl;
     myTimer.start();
 
-    bubbleSortI(&pTestArr[0],&pTestArr[size]); cout << pTestArr[0] << endl;
+    bubbleSortI(&pTestArr[0],&pTestArr[size]); cout << endl;
 
     float elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -106,7 +106,7 @@ void sixExperiments(){
     cout << "Testing InsertSortP with random array.." << endl;
     myTimer.start();
 
-    insertSortP(&pTestArr[0],&pTestArr[size]);cout << pTestArr[0] << endl;
+    insertSortP(&pTestArr[0],&pTestArr[size]); cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl
@@ -117,7 +117,7 @@ void sixExperiments(){
     cout << "Testing BubblesortI with a almost sorted array..." << endl;
     myTimer.start();
 
-    bubbleSortI(&pTestArr[0],&pTestArr[size]);cout << pTestArr[0] << endl;
+    bubbleSortI(&pTestArr[0],&pTestArr[size]);cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
 
@@ -130,7 +130,7 @@ void sixExperiments(){
 
     myTimer.start();
 
-    insertSortP(&pTestArr[0],&pTestArr[size]);cout << pTestArr[0] << endl;
+    insertSortP(&pTestArr[0],&pTestArr[size]);cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -140,7 +140,7 @@ void sixExperiments(){
 
     myTimer.start();
 
-    bubbleSortI(&pTestArr[0],&pTestArr[size]);cout << pTestArr[0] << endl;
+    bubbleSortI(&pTestArr[0],&pTestArr[size]);cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
 
@@ -149,7 +149,7 @@ void sixExperiments(){
 
     myTimer.start();
 
-    insertSortP(&pTestArr[0],&pTestArr[size]);cout << pTestArr[0] << endl;
+    insertSortP(&pTestArr[0],&pTestArr[size]);cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -160,7 +160,7 @@ void sixExperiments(){
     fillwithrandoms(&pTestArr[0],size);
     myTimer.start();
 
-    std::sort(&pTestArr[0],&pTestArr[size]); cout << pTestArr[0] << endl;
+    std::sort(&pTestArr[0],&pTestArr[size]); cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -171,7 +171,7 @@ void sixExperiments(){
     fillAlmostSortedRandomI(&pTestArr[0],&pTestArr[size]);
     myTimer.start();
 
-    std::sort(&pTestArr[0],&pTestArr[size]); cout << pTestArr[0] << endl;
+    std::sort(&pTestArr[0],&pTestArr[size]); cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -182,7 +182,7 @@ void sixExperiments(){
     fillSortedRandomI(&pTestArr[0],&pTestArr[size]);
     myTimer.start();
 
-    std::sort(&pTestArr[0],&pTestArr[size]); cout << pTestArr[0] << endl;
+    std::sort(&pTestArr[0],&pTestArr[size]); cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;
@@ -198,7 +198,7 @@ void sixExperiments(){
 
     myTimer.start();
 
-    std::sort(&pArr[0],&pArr[10000000]); cout << pArr[0] << endl;
+    std::sort(&pArr[0],&pArr[10000000]); cout << endl;
 
     elapsedTime = (float) myTimer.elapsed() / 1000.0;
     cout << "Done! And it took " << elapsedTime << " seconds." << endl << endl;

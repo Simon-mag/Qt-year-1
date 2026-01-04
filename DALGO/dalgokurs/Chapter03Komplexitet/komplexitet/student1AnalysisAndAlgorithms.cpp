@@ -85,8 +85,8 @@ void fillwithrandom(float *pBegin, int x){
 
 void switch_firts_and_last(float* pFirst, float* pLast){
     float oldFirst = *pFirst;
-    *pFirst = *pLast;
-    *pLast = oldFirst;
+    *pFirst = *(pLast-1);
+    *(pLast-1) = oldFirst;
 }
 
 

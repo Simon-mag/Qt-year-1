@@ -36,6 +36,7 @@ int sum(int a, int b){
 
     if(b == 0)
         return a;
+
     return sum(oneMore(a) ,oneLess(b));
 }
 
@@ -47,6 +48,7 @@ int diff(int a, int b){
 
     if(b == 0)
         return a;
+
     return diff(oneLess(a) ,oneLess(b));
 }
 
@@ -58,6 +60,7 @@ int product(int a, int b){
 
     if(b == 0)
         return 0;
+
     return sum(a , product(a,oneLess(b)) );
 }
 
@@ -69,6 +72,7 @@ int raised(int a, int b){
 
     if(b == 0)
         return 1;
+
     return product(a,raised(a,oneLess(b)));
 }
 
@@ -80,6 +84,7 @@ int fac(int a){
 
     if(a == 0)
         return 1;
+
     return product(a,fac(oneLess(a)));
 }
 
