@@ -9,8 +9,6 @@ const char* nameOfStudent1(){
 }
 
 void CStackLConstruct(CStackL *pDettaObjekt){
-   // Jag lämnar kvar denna implementering
-
     (*pDettaObjekt).m_pTop = nullptr;
     (*pDettaObjekt).m_size = 0;
 }
@@ -19,8 +17,24 @@ void CStackLConstruct(CStackL *pDettaObjekt){
 
 
 void CStackLConstruct(CStackL *pDettaObjekt, const CStackL &otherStack){
-    // i want to make a copy of the other stack into this.
+    if(otherStack.m_size == 0){
+        CStackLConstruct(pDettaObjekt); return;
+    }
+    pDettaObjekt->m_size = otherStack.m_size;
+    Link *pPrevious = nullptr;
 
+    for(const Link *pointer = otherStack.m_pTop; pointer != nullptr ; pointer = pointer->m_pNext){
+        Link *pCopyLink = new Link;
+        pCopyLink->m_data = pointer->m_data;
+        pCopyLink->m_pNext = nullptr;
+
+        if(pPrevious == nullptr){
+            pDettaObjekt->m_pTop = pCopyLink;
+        } else {
+            pPrevious->m_pNext = pCopyLink;
+        }
+        pPrevious = pCopyLink;
+    }
 }
 
 

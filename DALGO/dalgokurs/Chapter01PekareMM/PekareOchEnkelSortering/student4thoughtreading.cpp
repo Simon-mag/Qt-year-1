@@ -16,7 +16,7 @@ void tankPaEttTal(){
 }
 
 void tankelasning(){
-    int  hemligheten;
+    int hemligheten;
     cout <<  "Denna funktion tror att den andra funktionens hemlighet ar " << hemligheten << endl;
 }
 
@@ -30,9 +30,12 @@ void experimentMedTankeoverforing(){
     /* TODO
        Förklaring:
        De två variablerna har samma adress därav så skriver datorn ut samma värde.
-       När variabel x skapas så får den ett adressvärde på stacken i den funktionen som sen "försvinner" när funktionen är färdig.
-       Sedan när nästa funkion "tankelasning" anropas kommer stacken att hamna på samma ställe och återanvända minnet från förra funktionen,
-       vilket gör att de får samma adress då "hemligheten" inte blir tilldelad något värde. Det gamla Värdet måste då ligga kvar på den adressen i minnet.
+       När variabel x skapas så får den ett adressvärde på stacken i den funktionen som sen
+       "försvinner" när funktionen är färdig.
+       Sedan när nästa funkion "tankelasning" anropas kommer stacken att hamna på samma
+       ställe och återanvända minnet från förra funktionen, vilket gör att de får
+       samma adress då "hemligheten" inte blir tilldelad något. Det gamla
+       värdet måste då ligga kvar på den adressen i minnet.
      */
 }
 

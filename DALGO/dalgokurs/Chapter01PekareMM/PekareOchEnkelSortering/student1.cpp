@@ -29,7 +29,7 @@ const char* nameOfTheStudent1(){
 }
 
 float random_generator(){
-    float number = (time(nullptr)%123) +rand();
+    float number = (time(nullptr)%123) + rand();
     return number;
 }
 
@@ -114,7 +114,7 @@ void fillSortedRandomI(float *pBegin, float *pEnd){
 // ANROP:   bool contains = hasValueInRangeI(min, max, &arr[0], &arr[size] );
 // UPPGIFT: Returnerar true om arrayen ett värde i det halvt öppna intervallet min <= x < max.
 // ************************************************************
-bool  hasValueInRangeI(float min, float max, const float *pBegin, const float *pEnd){
+bool hasValueInRangeI(float min, float max, const float *pBegin, const float *pEnd){
     assert(min<=max);
     bool checker = false;
 
@@ -124,7 +124,6 @@ bool  hasValueInRangeI(float min, float max, const float *pBegin, const float *p
     }
     return checker;
 }
-
 
 
 // ************************************************************
@@ -148,17 +147,13 @@ int numberOfValuesInRangeI(float min, float max, const float *pBegin, const floa
 // ################ version P, samma uppgifter löses nu med pekarnotation  ###############
 
 
-
-
-
-
 float minimumP(const float *pBegin, const float *pEnd){
     // Jag låter min egen lösnin ligga kvar.
     // Förstå denna! Lös de andra uppgifterna själv.
 
     assert( pBegin < pEnd );
     float extreme = *pBegin;
-    for(;pBegin != pEnd; ++pBegin)
+    for(; pBegin != pEnd; ++pBegin)
         if(*pBegin < extreme)
             extreme = *pBegin;
     return extreme;
@@ -169,9 +164,9 @@ float maximumP(const float *pBegin, const float *pEnd){
     assert(pBegin < pEnd);
     float edge = *pBegin;
 
-    for(const float *p=pBegin; p<pEnd; ++p){
-        if(*p > edge)
-            edge = *p;
+    for(; pBegin < pEnd; ++pBegin){
+        if(*pBegin > edge)
+            edge = *pBegin;
     }
     return edge;
 }
@@ -179,8 +174,8 @@ float maximumP(const float *pBegin, const float *pEnd){
 float sumP(const float *pBegin, const float *pEnd){
     float sum = 0;
 
-    for(const float *p=pBegin; p<pEnd; ++p){
-        sum += *p;
+    for(; pBegin < pEnd; ++pBegin){
+        sum += *pBegin;
     }
     return sum;
 }
@@ -189,18 +184,18 @@ float sumP(const float *pBegin, const float *pEnd){
 
 void fillRandomP(float *pBegin, float *pEnd){
 
-    for(float *p=pBegin; p<pEnd; ++p){
-        *p = random_generator();
+    for(; pBegin < pEnd; ++pBegin){
+        *pBegin = random_generator();
     }
 }
 
 
 
 void fillSortedRandomP(float *pBegin, float *pEnd){
-    *pBegin = random_generator();
+    *pBegin++ = random_generator();
 
-    for(float *p=(pBegin+1); p<pEnd; ++p){
-        *p = *(p-1) + random_generator();
+    for(; pBegin < pEnd; ++pBegin){
+        *pBegin = *(pBegin-1) + random_generator();
     }
 }
 
@@ -210,8 +205,8 @@ bool hasValueInRangeP(float min, float max, const float *pBegin, const float *pE
     assert(min<=max);
     bool checker = false;
 
-    for(const float *p=pBegin; p<pEnd; ++p){
-        if(min <= *p && *p < max)
+    for(; pBegin<pEnd; ++pBegin){
+        if(min <= *pBegin && *pBegin < max)
             checker = true;
     }
     return checker;
@@ -222,9 +217,9 @@ int  numberOfValuesInRangeP(float min, float max, const float *pBegin, const flo
     assert(min<=max);
     int counter=0;
 
-    for(const float *p=pBegin; p<pEnd; ++p){
-        if(min <= *p && *p < max)
-            counter +=1;
+    for(; pBegin<pEnd; ++pBegin){
+        if(min <= *pBegin && *pBegin < max)
+            counter++;
     }
     return counter;
 }

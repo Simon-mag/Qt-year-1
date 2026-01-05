@@ -24,8 +24,7 @@ bool containedInSortedarray(int x, const int* pBegin, const int* pEnd){
     if(pBegin >= pEnd)
         return false;
 
-    int size = pEnd - pBegin;
-    const int* pMid = pBegin + size/2;
+    const int* pMid = pBegin + (pEnd - pBegin)/2;
 
     if(*pMid == x)
         return true;

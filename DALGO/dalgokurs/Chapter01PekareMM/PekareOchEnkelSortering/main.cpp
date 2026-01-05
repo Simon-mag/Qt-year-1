@@ -1,5 +1,3 @@
-//#include <stdio.h>
-
 #include "student1.h"
 #include "student2reference.h"
 #include "student3swaps.h"

@@ -36,7 +36,7 @@ void studentsTest(){
 /* Minimum funktionen verkar bli extremt mycket långsammare när man ökar på arrayens storlek bara en liten bit.
  * Redan vid 40 så tar det väldigt lång tid att beräkna den minsta för det blir så många självanrop.
  *
- * För varje elemt vi är på i arrayen så kallar den på sig själv 2 gånger vilket lär bli en exponensiel ökning av
+ * För varje elemt vi är på i arrayen så kallar den på sig själv 2 gånger vilket lär bli en exponentiel ökning av
  * kallerser när vi ökar arrayens storlek. Vilket borde vara 2^x.
  * Kan också hända att de blir en overflow i stacken när vi kommer upp i för många rekursioner.
 */

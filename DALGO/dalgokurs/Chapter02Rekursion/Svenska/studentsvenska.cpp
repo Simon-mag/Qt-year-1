@@ -11,12 +11,13 @@ using namespace std;
 
 
 string svenskaFranHeltal(unsigned int tal){
-    string forsta_tjugo[]{"noll","ett","två","tre","fyra","fem","sex", "sju","åtta", "nio","tio","elva",
-                          "tolv","tretton", "fjorton", "femton", "sexton", "sjutton", "arton", "nitton", "tjugo"};
+    string forsta_tjugo[]{"noll", "ett", "två", "tre", "fyra", "fem", "sex", "sju","åtta", "nio", "tio", "elva",
+                          "tolv", "tretton", "fjorton", "femton", "sexton", "sjutton", "arton", "nitton", "tjugo"};
 
     string tens[]{"x", "tio", "tjugo","trettio","fyrtio", "femtio", "sextio", "sjuttio", "åttio", "nittio"};
 
-    string hundras[]{"x","etthundra","tvåhundra","trehundra","fyrahundra","femhundra","sexhundra","sjuhundra","åttahundra","niohundra",};
+    string hundras[]{"x","etthundra","tvåhundra","trehundra","fyrahundra",
+                     "femhundra","sexhundra","sjuhundra","åttahundra","niohundra",};
 
     string tusens{"tusen"};  string miljon{"miljon"};  string miljard{"miljard"};
 
