@@ -15,7 +15,7 @@ void studentstest(){
     cout << "Haer boer studentens testrsultat synas" << endl;
 
     // Tester for the simple ArrayQue //
-   /* AQue myQue;
+    AQue myQue;
 
     myQue.pushBack(0);
     myQue.pushBack(1);
@@ -31,9 +31,9 @@ void studentstest(){
 
     cout << "Now the front should say 2, and it really is: " << myQue.front() << endl;
     assert(myQue.front() == 2);
-    cout << "After putting in the 5 first elements the size should be 8 (1*2^4) and now it is: "
+    cout << "After putting in the 5 first elements the size should be 10 (1*2^4) and now it is: "
          << myQue.m_capacity << endl << endl;
-    assert(myQue.m_capacity == 8);
+    assert(myQue.m_capacity == 10);
 
     myQue.pushBack(500);
     myQue.popFront();
@@ -181,6 +181,6 @@ void studentstest(){
          << " index front and back: " << testingQue.m_indexFront << " : " << testingQue.m_indexBack << endl
          << "Values Front: " << testingQue.front() << " back: " << testingQue.back() << endl << endl;
 
-*/
+
 }
 

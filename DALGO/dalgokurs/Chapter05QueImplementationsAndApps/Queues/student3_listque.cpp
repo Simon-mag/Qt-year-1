@@ -15,10 +15,8 @@ LQue::LQue(){
 }
 
 LQue::~LQue(){
-
     while(m_pFront != nullptr)
         popFront();
-
 }
 
 void LQue::pushBack(float value){
@@ -28,8 +26,7 @@ void LQue::pushBack(float value){
     if(m_size < 1){
         m_pFront = pPush;
         m_pBack = pPush;
-    }
-    else{
+    } else {
         m_pBack->m_pNext = pPush;
         m_pBack = pPush;
     }

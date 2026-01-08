@@ -23,11 +23,14 @@ void AQue::pushBack(float value){
     if(m_size == m_capacity){
         m_capacity *=2;
         float * pLongerArray = new float[m_capacity];
-        for(int i=0; i<m_size; ++i)
-            pLongerArray[(m_indexOfFront+i) % m_capacity] = m_pArr[(m_indexOfFront+i) % (m_capacity/2)];
+
+        for(int i = 0; i < m_size; ++i){
+            pLongerArray[i] = m_pArr[(m_indexOfFront+i) % (m_capacity/2)];
+        }
 
         delete[] m_pArr;
         m_pArr = pLongerArray;
+        m_indexOfFront = 0;
     }
     m_pArr[(m_indexOfFront + m_size) % m_capacity] = value;
     ++m_size;
@@ -40,9 +43,8 @@ float &AQue::back(){
 
 void AQue::popFront(){
     assert(m_size > 0);
-    if(m_indexOfFront == m_capacity-1)
-        m_indexOfFront = -1;
-    ++m_indexOfFront;
+
+    m_indexOfFront = (m_indexOfFront + 1) % m_capacity;
     m_size -=1;
 }
 
