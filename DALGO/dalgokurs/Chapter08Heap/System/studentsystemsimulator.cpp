@@ -72,7 +72,7 @@ void simulate(unsigned long long antalKassor){
     cout << "---- antal Kassor " << antalKassor << " -------------------\n";
 
     std::ifstream infil;
-    infil.open("H:/plugg/dataprogramering1/DALGO/dalgokurs/Chapter08Heap/System/customers.txt");
+    infil.open("H:/plugg/dataprogramering1/Qt/Qt-year-1/DALGO/dalgokurs/Chapter08Heap/System/customers.txt");
     assert(infil);
 
     priority_queue<Event, vector<Event>, AWorseThanB> que;
@@ -87,14 +87,21 @@ void simulate(unsigned long long antalKassor){
             if(currentTime == 0)
                 increaseValue(currentTime , customer.m_arrival);
 
-            Event newCustomer(customer.m_name,currentTime + customer.m_timeSpent);
+            Event newCustomer(
+                customer.m_name,
+                (max(currentTime, customer.m_arrival) + customer.m_timeSpent)
+            );
+
             totalPersonTime += customer.m_timeSpent;
             que.push(newCustomer);
         }
         else{
             increaseValue(currentTime , que.top().m_timeToLeave);
             que.pop();
-            Event newCustomer(customer.m_name, (max(customer.m_arrival, currentTime) + customer.m_timeSpent));
+            Event newCustomer(
+                customer.m_name,
+                (max(customer.m_arrival, currentTime) + customer.m_timeSpent)
+            );
             que.push(newCustomer);
 
             totalQueTime += newCustomer.m_timeToLeave - (customer.m_timeSpent + customer.m_arrival);

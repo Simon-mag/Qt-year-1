@@ -46,11 +46,11 @@ float minimumI(const float *pBegin, const float *pEnd){
     assert( pBegin < pEnd );
 
     int size = pEnd - pBegin;
-    float extreme = pBegin[0];
+    float min = pBegin[0];
     for (int i=0; i<size ; i+=1)
-        if (pBegin[i]<extreme)
-            extreme = pBegin[i];
-    return extreme;
+        if (pBegin[i] < min)
+            min = pBegin[i];
+    return min;
 }
 
 
@@ -60,13 +60,13 @@ float minimumI(const float *pBegin, const float *pEnd){
 // ************************************************************
 float maximumI(const float *pBegin, const float *pEnd){
     assert(pBegin < pEnd);
-    float edge = pBegin[0];
+    float max = pBegin[0];
 
     for(int i=0; i<(pEnd-pBegin); ++i){
-        if(pBegin[i] > edge)
-            edge = pBegin[i];
+        if(pBegin[i] > max)
+            max = pBegin[i];
     }
-    return edge;
+    return max;
 }
 
 
@@ -75,7 +75,7 @@ float maximumI(const float *pBegin, const float *pEnd){
 // UPPGIFT: Returnerar summan av alla element.
 // ************************************************************
 float sumI(const float *pBegin, const float *pEnd){
-    float sum=0;
+    float sum = 0;
 
     for(int i=0; i<(pEnd - pBegin); ++i){
         sum += pBegin[i];
