@@ -83,7 +83,7 @@ void insertSortP(float *pBegin, float *pEnd){
  *          Man får varken använda heltalsindex eller hakparanteser.
  * ********************************************************************************/
 void bubbleSortP(float *pBegin, float *pEnd){
-    int limit =0;
+    int limit = 0;
     bool swapped;
 
     for(float *i=pBegin; i<pEnd; ++i, ++limit){

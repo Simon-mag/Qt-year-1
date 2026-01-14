@@ -16,7 +16,6 @@ struct Exempelstruct{
     int m_intValue2;
     float m_array[1000];
     int m_intValue3;
-
 };
 
 

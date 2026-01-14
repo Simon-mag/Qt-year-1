@@ -36,7 +36,7 @@ void nonRecursiveFillStack(int r, int k, IDrawingParent *im, QColor colorOld, QC
         k = toDoQue.back()._k;
         toDoQue.pop_back();
 
-        if(im->isInside(r,k) &&  im->pixel(r,k) == colorOld){
+        if(im->isInside(r,k) && im->pixel(r,k) == colorOld){
             im->setPixel(r,k,colorNew);
             toDoQue.push_back(RK(r-1,k));
             toDoQue.push_back(RK(r,k-1));

@@ -8,7 +8,7 @@ using namespace std;
 
 
 // ANROP:  RK granne0 = rkOfNeighbor(rk, 0);
-// Funktionen returnerar koorninaten till angivenm granne.
+// Funktionen returnerar koorninaten till angiven granne.
 // (En koordinat har 4 grannar (höger, vänster, ner, upp)
 // som nummreras från 0 till 3.)
 RK rkOfNeighbor(RK rk, int ixOfneighbor){
@@ -61,6 +61,7 @@ bool foundShortestPathToGoalFIFO(IMaze *pMaze, int r, int k){
             rkPrevious[r][k-1] = RK(r,k);
         }
     }
+
     if(found){
         while (r != rkStart.m_r || k != rkStart.m_k){
 
@@ -69,7 +70,7 @@ bool foundShortestPathToGoalFIFO(IMaze *pMaze, int r, int k){
             r = rkPrevious[r][k].m_r;
             k = rkPrevious[correctR][k].m_k;
         }
-        return found;
+        //return found;
     }
     return found;
 }

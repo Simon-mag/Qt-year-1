@@ -35,7 +35,6 @@ bool hasPathToTarget(Node *pTree){
 
 
 bool didFind500(Node *pTree){
-    // Detta är ingen uppgift!
     return true;
 }
 
@@ -46,9 +45,6 @@ void testfunktion4(Node *pTree){
     qDebug() << "testfunktion4";
 
     height(pTree);
-
-    // frivilligt att skriva kod här
-
 }
 
 

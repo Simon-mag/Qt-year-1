@@ -344,7 +344,7 @@ debug/moc_mainwindow.cpp: ../../mainwindow.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtGui/QAction \
 		debug/moc_predefs.h \
 		H:/plugg/QT/6.8.1/mingw_64/bin/moc.exe
-	H:\plugg\QT\6.8.1\mingw_64\bin\moc.exe $(DEFINES) --include H:/plugg/dataprogramering1/DALGO/dalgokurs/Chapter06Treeprogram/build/Desktop-Debug/debug/moc_predefs.h -IH:/plugg/QT/6.8.1/mingw_64/mkspecs/win32-g++ -IH:/plugg/dataprogramering1/DALGO/dalgokurs/Chapter06Treeprogram -IH:/plugg/QT/6.8.1/mingw_64/include -IH:/plugg/QT/6.8.1/mingw_64/include/QtWidgets -IH:/plugg/QT/6.8.1/mingw_64/include/QtGui -IH:/plugg/QT/6.8.1/mingw_64/include/QtCore -I. -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IH:/plugg/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\mainwindow.h -o debug\moc_mainwindow.cpp
+	H:\plugg\QT\6.8.1\mingw_64\bin\moc.exe $(DEFINES) --include H:/plugg/dataprogramering1/Qt/Qt-year-1/DALGO/dalgokurs/Chapter06Treeprogram/build/Desktop-Debug/debug/moc_predefs.h -IH:/plugg/QT/6.8.1/mingw_64/mkspecs/win32-g++ -IH:/plugg/dataprogramering1/Qt/Qt-year-1/DALGO/dalgokurs/Chapter06Treeprogram -IH:/plugg/QT/6.8.1/mingw_64/include -IH:/plugg/QT/6.8.1/mingw_64/include/QtWidgets -IH:/plugg/QT/6.8.1/mingw_64/include/QtGui -IH:/plugg/QT/6.8.1/mingw_64/include/QtCore -I. -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IH:/plugg/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\mainwindow.h -o debug\moc_mainwindow.cpp
 
 debug/moc_treeviewwidget.cpp: ../../treeviewwidget.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QWidget \
@@ -540,7 +540,7 @@ debug/moc_treeviewwidget.cpp: ../../treeviewwidget.h \
 		../../visualnode.h \
 		debug/moc_predefs.h \
 		H:/plugg/QT/6.8.1/mingw_64/bin/moc.exe
-	H:\plugg\QT\6.8.1\mingw_64\bin\moc.exe $(DEFINES) --include H:/plugg/dataprogramering1/DALGO/dalgokurs/Chapter06Treeprogram/build/Desktop-Debug/debug/moc_predefs.h -IH:/plugg/QT/6.8.1/mingw_64/mkspecs/win32-g++ -IH:/plugg/dataprogramering1/DALGO/dalgokurs/Chapter06Treeprogram -IH:/plugg/QT/6.8.1/mingw_64/include -IH:/plugg/QT/6.8.1/mingw_64/include/QtWidgets -IH:/plugg/QT/6.8.1/mingw_64/include/QtGui -IH:/plugg/QT/6.8.1/mingw_64/include/QtCore -I. -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IH:/plugg/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\treeviewwidget.h -o debug\moc_treeviewwidget.cpp
+	H:\plugg\QT\6.8.1\mingw_64\bin\moc.exe $(DEFINES) --include H:/plugg/dataprogramering1/Qt/Qt-year-1/DALGO/dalgokurs/Chapter06Treeprogram/build/Desktop-Debug/debug/moc_predefs.h -IH:/plugg/QT/6.8.1/mingw_64/mkspecs/win32-g++ -IH:/plugg/dataprogramering1/Qt/Qt-year-1/DALGO/dalgokurs/Chapter06Treeprogram -IH:/plugg/QT/6.8.1/mingw_64/include -IH:/plugg/QT/6.8.1/mingw_64/include/QtWidgets -IH:/plugg/QT/6.8.1/mingw_64/include/QtGui -IH:/plugg/QT/6.8.1/mingw_64/include/QtCore -I. -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++ -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/x86_64-w64-mingw32 -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include/c++/backward -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include -IH:/plugg/QT/Tools/mingw1310_64/lib/gcc/x86_64-w64-mingw32/13.1.0/include-fixed -IH:/plugg/QT/Tools/mingw1310_64/x86_64-w64-mingw32/include ..\..\treeviewwidget.h -o debug\moc_treeviewwidget.cpp
 
 compiler_moc_objc_header_make_all:
 compiler_moc_objc_header_clean:
@@ -1152,6 +1152,21 @@ debug/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtGui/qactiongroup.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtGui/QAction \
 		ui_mainwindow.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtCore/QVariant \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QApplication \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qapplication.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QMenu \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qmenu.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QMenuBar \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qmenubar.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QStatusBar \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qstatusbar.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QToolBar \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qtoolbar.h \
+		../../treeviewwidget.h \
+		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QWidget \
+		../../node.h \
+		../../visualnode.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/QInputDialog \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qinputdialog.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtWidgets/qlineedit.h \
@@ -1178,8 +1193,6 @@ debug/mainwindow.o: ../../mainwindow.cpp ../../mainwindow.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtCore/QStandardPaths \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtCore/qstandardpaths.h \
 		../../students.h \
-		../../node.h \
-		../../visualnode.h \
 		H:/plugg/QT/6.8.1/mingw_64/include/QtCore/QDebug
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o debug\mainwindow.o ..\..\mainwindow.cpp
 

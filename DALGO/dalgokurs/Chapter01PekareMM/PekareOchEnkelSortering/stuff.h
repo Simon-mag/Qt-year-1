@@ -37,9 +37,9 @@ public:
 
 private:
     std::ostream &m_ostr;
-    const int m_normalCharacterDelayInMs = 50;
-    const int m_fastCharacterDelayInMs = 10;
-    const int m_slowlCharacterDelayInMs = 200;
+    const int m_normalCharacterDelayInMs = 1;
+    const int m_fastCharacterDelayInMs = 1;
+    const int m_slowlCharacterDelayInMs = 1;
 
     int m_characterDelayInMs = m_normalCharacterDelayInMs;
 };

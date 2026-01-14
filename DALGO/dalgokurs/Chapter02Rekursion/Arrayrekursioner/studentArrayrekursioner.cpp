@@ -2,20 +2,18 @@
 #include "studentArrayrekursioner.h"
 #include <cassert>
 #include <iostream>
-//#include <random>
 
 using namespace std;
 using namespace ragstuff;
 
 
 std::string nameOfStudent(){
-    return "Simon Magnusson";  // TODO andra till ditt namn!
+    return "Simon Magnusson";
 }
 
 
 
 float sum(const float *pBegin, const float *pEnd){
-
     if(pBegin >= pEnd)
         return 0;
 
@@ -24,17 +22,15 @@ float sum(const float *pBegin, const float *pEnd){
 
 
 void fillValue(float value, float *pBegin, float *pEnd){
-
     if(pBegin >= pEnd)
         return;
-
     *pBegin = value;
+
     fillValue(value, pBegin+1, pEnd);
 }
 
 
 bool hasValueInRange(float min, float max, const float *pBegin, const float *pEnd){
-
     if(pBegin >= pEnd)
         return false;
 
@@ -46,7 +42,6 @@ bool hasValueInRange(float min, float max, const float *pBegin, const float *pEn
 
 
 int numberOfValuesInRange(float min, float max, const float *pBegin, const float *pEnd){
-
     if(pBegin >= pEnd)
         return 0;
 

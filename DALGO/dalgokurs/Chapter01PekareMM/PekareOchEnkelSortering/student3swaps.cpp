@@ -45,7 +45,7 @@ void testaMax(){
     float a = 42;
     float b = 108;
 
-    cout << "maximum is " << max(a,b) << endl;
+    cout << "\n\nmaximum is " << max(a,b) << endl;
 
     max(a,b) = 1;
 
@@ -74,9 +74,6 @@ void studentsTest3(){
 
   cout << "now x should be its original value of 10 and y 20. \n";
   cout << "x is now: " << x << " and y is now " << y << endl;
-
-
-
 }
 
 

@@ -1,10 +1,6 @@
 // OBS OBS OBS OBS OBS OBS
 // Denna fil tillhör INTE rekursionslabbarna, utan en senare laboration!!!!
 
-
-
-
-
 #include "studentfill2.h"
 #include <QDebug>
 #include <deque>   // double-ended-que, har du tillåtelse att använda här!

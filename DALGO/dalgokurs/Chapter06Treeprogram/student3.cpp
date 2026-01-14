@@ -38,8 +38,8 @@ void saveTreeToStream(ofstream& utfil, Node *pTree){
 Node *readTreeFromStream(ifstream& infil){
     char templates;
     infil >> templates;
+    int nodeNumber = 0;
 
-    int nodeNumber=0;
     if(infil.fail())
         return nullptr;
     else
@@ -47,7 +47,6 @@ Node *readTreeFromStream(ifstream& infil){
             infil >> nodeNumber;
         else   // if(templates == 'x')
             return nullptr;
-
 
     Node *pNewNode = new Node(nodeNumber,nullptr,nullptr);
 
@@ -62,5 +61,4 @@ Node *readTreeFromStream(ifstream& infil){
 void testfunktion3(Node *pTree){
     qDebug() << "testfunktion3";
     pTree->flash();
-    // frivilligt att skriva kod här
 }
