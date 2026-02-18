@@ -1,5 +1,3 @@
-
-
 #include "node.h"
 #include <stdio.h>
 #include <algorithm>
@@ -20,19 +18,12 @@ const char* nameOfStudent2(){
 
 void insertKeyToSearchtree(Node*& pTree, int key){
 
+    if(pTree == nullptr){
+        pTree = new Node(key);
+        return;
+    }
     if(pTree->m_key == key)
         return;
-    if(pTree == nullptr)
-        pTree = new Node(key,nullptr,nullptr);
-
-    if(key < pTree->m_key && pTree->m_pLeft == nullptr){
-        pTree->m_pLeft = new Node(key,nullptr,nullptr);
-        return;
-    }
-    if(key > pTree->m_key && pTree->m_pRight == nullptr){
-        pTree->m_pRight = new Node(key,nullptr,nullptr);
-        return;
-    }
 
     if(key < pTree->m_key)
         insertKeyToSearchtree(pTree->m_pLeft, key);

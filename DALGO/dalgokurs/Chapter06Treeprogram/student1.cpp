@@ -1,6 +1,4 @@
 #include "node.h"
-#include <stdio.h>
-#include <algorithm>
 #include <deque>
 #include <QDebug>
 
@@ -10,7 +8,6 @@
 const char* nameOfStudent1(){
     return "Simon Magnusson";
 }
-
 
 
 Node* testTree1(){
@@ -94,14 +91,10 @@ int numberOfNodes(Node *pTree){
 }
 
 int height(Node *pTree){
-
     if(pTree == nullptr)
         return -1;
 
-    int rightHeight = height(pTree->m_pRight);
-    int leftHeight = height(pTree->m_pLeft);
-
-    return fmax(rightHeight,leftHeight) + 1;
+    return fmax(height(pTree->m_pRight),height(pTree->m_pLeft)) + 1;
 }
 
 

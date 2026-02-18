@@ -33,7 +33,7 @@ void MinHeap::insert(int data){
 }
 /*  ifall mamman(ix/2) till noden vi är på är
     större än talet så kommer vi ge den nod vi är
-    på mammans värde så den blir "tom/ledig" */
+    på just nu mammans värde, så den blir "tom/ledig" */
 
 
 int MinHeap::min(){
@@ -55,7 +55,7 @@ void MinHeap::percolateDown(int ix){
     while(ix*2 <= m_size){
 
         int ixChild = ix*2;
-        if(ixChild !=m_size && n_theArray[ixChild+1] < n_theArray[ixChild])
+        if(ixChild != m_size && n_theArray[ixChild+1] < n_theArray[ixChild])
             ixChild +=1;
 
         if(n_theArray[ixChild] >= data)
